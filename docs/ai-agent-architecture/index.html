@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Власний AI-агент: архітектура і 5 ідей — docs-research</title>
+<meta name="claude:search" content="Пояснення, що на практиці означає створити AI-агента з власною архітектурою: цикл агента, шари (оркестратор, модель, інструменти, пам'ять, guardrails, спостережуваність), чотири способи збудувати harness, протоколи MCP і A2A. На сторінці є схема шарів, вісім кроків створення, мінімальний скелет коду на Python і п'ять ідей агентів для розробки з оцінкою складності. Схоже на технічний explainer або architecture guide.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.verdict{margin:18px 0 8px;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--info-border)}
+.verdict p{margin:6px 0}
+.note{color:var(--fg-muted);font-size:13.5px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);gap:8px;margin:20px 0 8px;font-size:14px}
+.arch div{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--card)}
+.arch b{display:block;font-size:14.5px}
+.arch .side{grid-column:2;grid-row:2/5;background:var(--bad-bg);border-color:var(--bad-border)}
+.arch .wide{grid-column:1/-1}
+.arch .core{background:var(--accent-soft);border-color:var(--info-border)}
+.arch .yours{background:var(--good-bg);border-color:var(--good-border)}
+.arch .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;border:0;background:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--fg-muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:stretch}
+.loop div{flex:1 1 120px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--card);font-size:14px}
+.loop div b{display:block}
+.loop .llm{background:var(--info-bg);border-color:var(--info-border)}
+.loop .act{background:var(--good-bg);border-color:var(--good-border)}
+.back{font-size:13.5px;color:var(--fg-muted);margin:2px 0 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card)}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps li b{display:block}
+.steps li span{color:var(--fg-muted);font-size:14.5px}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.copy{cursor:pointer;border:1px solid var(--border);background:var(--bg-soft);color:var(--fg);border-radius:8px;padding:6px 12px;font-size:13px;min-height:36px}
+pre{background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;border:0;padding:0}
+.idea{border:1px solid var(--border);border-radius:var(--radius);padding:4px 22px 18px;margin:22px 0;background:var(--card)}
+.idea.best{border:2px solid var(--accent)}
+.idea h3{font-size:21px;margin-top:18px}
+.idea .sub{color:var(--fg-muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border)}
+.chips span.hi{background:var(--good-bg);border-color:var(--good-border);color:var(--good)}
+.chips span.lo{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 26px}
+.two h4{margin:14px 0 4px;font-size:15px}
+.two ul{margin:0;padding-left:20px}
+.meter{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 12px;align-items:center;font-size:14px;margin:10px 0 0}
+.meter .track{height:10px;background:var(--bg-soft);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.meter .fill{height:100%;background:var(--accent)}
+.callout{margin:16px 0;padding:12px 16px;border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:0 8px 8px 0}
+@media (max-width:640px){.arch{grid-template-columns:minmax(0,1fr)}.arch .side{grid-column:1;grid-row:auto}.arch .row3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="../index.html">docs<span>-research</span></a>
+  <nav class="top-links">
+    <a href="../index.html">Усі дослідження</a>
+    <a class="active" href="index.html">AI-агент</a>
+  </nav>
+  <button class="theme-btn" type="button" aria-label="Змінити тему">◐ Тема</button>
+</div></header>
+<main class="page"><div class="layout">
+<aside class="toc"><div class="t">Зміст</div><ul>
+  <li><a href="#verdict">Висновок</a></li>
+  <li><a href="#meaning">Що це означає на практиці</a></li>
+  <li><a href="#anatomy">Анатомія агента</a></li>
+  <li><a href="#build-options">Чотири способи збудувати</a></li>
+  <li><a href="#steps">Вісім кроків</a></li>
+  <li><a href="#skeleton">Скелет коду</a></li>
+  <li><a href="#ideas">5 ідей агентів</a></li>
+  <li><a href="#risks">Типові помилки</a></li>
+  <li><a href="#sources">Джерела</a></li>
+</ul></aside>
+<article>
+<div class="kicker">Дослідження · 28.12.2026</div>
+<h1 id="verdict">Власний агент — це не своя модель, а свій цикл, інструменти, пам'ять і перевірки навколо орендованої моделі</h1>
+<p class="lead">«Агент із власною архітектурою» на практиці означає, що ви самі проєктуєте harness: як модель планує, які інструменти їй доступні, що вона пам'ятає, що їй заборонено і як ви вимірюєте якість. Модель (Claude, GPT, Gemini) — замінна деталь. Рів продукту — це інструменти, доменні дані та набір перевірок (evals).</p>
+
+<div class="verdict">
+<p><b>Головне правило.</b> Починати з workflow, тобто фіксованих кроків у коді. Агента, де модель сама обирає наступний крок, вмикати лише там, де кроки неможливо передбачити заздалегідь. Агент дорожчий, повільніший і помиляється непередбачуваніше.</p>
+<p><b>Що будувати першим.</b> <b>Агента-диспетчера для AI Delivery Planner</b>: його інструменти (OR-Tools, маршрути, геокодинг) вже написані, тож усю увагу можна віддати архітектурі агента. Як окремий продукт найсильніша ідея — <b>агент тендерів і грантів</b> для малого бізнесу в Іспанії.</p>
+</div>
+
+<div class="arch" aria-label="Шари агента">
+  <div class="wide"><b>Інтерфейс</b>чат, REST API, вебхук, голос, розклад (cron)</div>
+  <div class="core"><b>Оркестратор (цикл агента)</b>план → дія → спостереження, стоп-умови, ліміт кроків і бюджету</div>
+  <div class="side"><b>Guardrails</b>права інструментів (дозволено / спитати / заборонено), підтвердження людиною незворотних дій, захист від prompt injection, ліміти вартості</div>
+  <div class="core"><b>Модель через gateway</b>основна модель, fallback, ретраї, кешування промпту, structured output</div>
+  <div class="row3">
+    <div class="yours"><b>Інструменти</b>ваші API, БД, solver, MCP-сервери</div>
+    <div class="yours"><b>Пам'ять</b>стан сесії, довгострокові факти, RAG по документах</div>
+    <div class="yours"><b>Доменні дані</b>історія рішень, фідбек людей, приклади</div>
+  </div>
+  <div class="wide yours"><b>Спостережуваність і evals</b>трейс кожного кроку, вартість, golden-набір, регресійні тести промптів і моделей</div>
+</div>
+<div class="legend"><span style="--c:var(--info-border)">ядро, часто з SDK</span><span style="--c:var(--good-border)">ваш рів</span><span style="--c:var(--bad-border)">безпека</span></div>
+
+<h2 id="meaning">Що це означає на практиці</h2>
+<p>Між «викликати LLM» і «мультиагентна система» є чотири сходинки. Кожна наступна дає моделі більше свободи і коштує дорожче:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Рівень</th><th>Хто вирішує наступний крок</th><th>Приклад з AI Delivery Planner</th></tr></thead>
+<tbody>
+<tr><td><b>Один виклик</b></td><td>Код</td><td>Почистити адресу, розібрати нотатку в JSON</td></tr>
+<tr><td><b>Workflow</b></td><td>Код, LLM лише на окремих кроках</td><td>Імпорт → чистка → геокодинг → OR-Tools → пояснення</td></tr>
+<tr><td><b>Агент</b></td><td>Модель у циклі обирає інструмент</td><td>«Водій 3 застряг у заторі, що робити?» — агент дивиться маршрути, пробує варіанти, пропонує план</td></tr>
+<tr><td><b>Мультиагент</b></td><td>Оркестратор роздає підзадачі іншим агентам</td><td>Один агент аналізує затримки, другий перепланує, третій пише клієнтам</td></tr>
+</tbody></table></div>
+<p>Власна архітектура — це ваші рішення в кожному шарі зі схеми вище. Їх ніхто не прийме за вас:</p>
+<ul>
+<li><b>Інструменти</b>: які саме, з якими схемами, що з них можна робити без людини.</li>
+<li><b>Контекст</b>: що потрапляє в промпт на кожному кроці, що стискається, що шукається через RAG.</li>
+<li><b>Стоп-умови</b>: коли агент має зупинитися, здатися або покликати людину.</li>
+<li><b>Якість</b>: як ви дізнаєтеся, що нова версія промпту чи моделі не стала гіршою.</li>
+</ul>
+
+<h2 id="anatomy">Анатомія: як крутиться цикл</h2>
+<div class="loop">
+  <div><b>Ціль</b>запит користувача або подія</div>
+  <div class="llm"><b>Думає</b>модель читає контекст і обирає дію</div>
+  <div class="act"><b>Діє</b>виклик інструменту з JSON-аргументами</div>
+  <div><b>Спостерігає</b>результат повертається в контекст</div>
+  <div class="llm"><b>Вирішує</b>ще крок, відповідь чи питання людині</div>
+</div>
+<p class="back">↺ Цикл повторюється, доки модель не відповість, не вичерпається ліміт кроків чи бюджету або guardrail не зупинить дію.</p>
+<p>Технічно це <code>while</code>: ви надсилаєте моделі історію та список інструментів. Якщо у відповіді є <code>tool_use</code>, виконуєте інструмент і повертаєте <code>tool_result</code>. Якщо немає — це фінальна відповідь. Усе інше (пам'ять, права, трейси, черги) — шари навколо цього циклу.</p>
+<p>Два відкриті протоколи стандартизують краї цієї схеми:</p>
+<ul>
+<li><b>MCP (Model Context Protocol)</b> — як агент підключається до інструментів і даних. Anthropic передала його в грудні 2025 до Agentic AI Foundation під Linux Foundation; чинна специфікація датована 28.07.2026. Зробивши свої інструменти MCP-сервером, ви робите їх доступними будь-якому агенту: Claude, IDE, чужим платформам.</li>
+<li><b>A2A (Agent2Agent)</b> — як агенти різних компаній домовляються між собою. Станом на квітень 2026 його підтримують понад 150 організацій, є інтеграції в Azure AI Foundry і Amazon Bedrock AgentCore. Він молодший і менш перевірений у продакшені, ніж MCP.</li>
+</ul>
+
+<h2 id="build-options">Чотири способи збудувати harness</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Підхід</th><th>Що пишете ви</th><th>Коли обирати</th></tr></thead>
+<tbody>
+<tr><td><b>Власний цикл</b> на Messages API</td><td>Увесь цикл, інструменти, хостинг</td><td>Потрібен повний контроль: підтвердження людиною, свій логінг, умовне виконання. Найкраще для навчання</td></tr>
+<tr><td><b>Tool Runner</b> з SDK</td><td>Лише функції-інструменти, цикл дає SDK</td><td>Хостите самі, але не хочете писати цикл; хуки на кожен крок лишаються</td></tr>
+<tr><td><b>Claude Agent SDK</b></td><td>Промпт і налаштування</td><td>Потрібен готовий harness Claude Code: файли, bash, пошук, субагенти, хуки, на вашій інфраструктурі</td></tr>
+<tr><td><b>Managed Agents</b> (beta)</td><td>Конфіг агента і ваші інструменти</td><td>Anthropic хостить і цикл, і пісочницю на кожну сесію; є версії агентів, розклад, мультиагентні сценарії</td></tr>
+</tbody></table></div>
+<p>Поза екосистемою Claude ту саму нішу займають LangGraph (граф станів), OpenAI Agents SDK, Google ADK та інші. Архітектурні рішення в них ті самі, різниться лише API. Для пет-проєкту на вашому стеку (FastAPI, Celery, Postgres) раджу <b>власний цикл</b>: так ви зрозумієте кожен шар і зможете пояснити його на співбесіді.</p>
+
+<h2 id="steps">Вісім кроків створення</h2>
+<ol class="steps">
+<li><b>Вузька задача і метрика</b><span>Одна робота, за яку хтось платить, і чітке «готово». Наприклад: «перепланувати день після збою за 2 хвилини, з не більш ніж 3 змінами для водіїв».</span></li>
+<li><b>Ручний прогін і golden-набір</b><span>30–50 реальних прикладів з очікуваним результатом. Пройти їх руками й записати, які дані та дії знадобилися: це майбутні інструменти.</span></li>
+<li><b>Спочатку workflow</b><span>Усе, що передбачувано, — кодом. Агента вмикати лише на кроці, де варіантів забагато.</span></li>
+<li><b>Інструменти</b><span>3–8 штук з вузькими назвами, строгими JSON-схемами (strict) і зрозумілими помилками. Читання окремо від запису. Записи — ідемпотентні та через «propose → approve». Згодом обгорнути їх у MCP-сервер.</span></li>
+<li><b>Контекст і пам'ять</b><span>Стабільна частина промпту на початку (для кешу), стан сесії — компактно, довгострокові факти й документи — через пошук (pgvector), довгі сесії — з компакцією.</span></li>
+<li><b>Guardrails</b><span>Права на кожен інструмент, підтвердження людиною незворотних дій, ліміт кроків і вартості, вміст зовнішніх документів вважається даними, а не інструкціями.</span></li>
+<li><b>Evals і трейси</b><span>Golden-набір у CI на кожну зміну промпту чи моделі, LLM-суддя для відкритих відповідей, трейс кожного кроку з вартістю (OpenTelemetry, Langfuse).</span></li>
+<li><b>Деплой і SaaS-обгортка</b><span>Довгі запуски — у чергу (Celery), стан — у Postgres у межах організації, квоти на AI-виклики, ціна за результат або за місце.</span></li>
+</ol>
+
+<h2 id="skeleton">Мінімальний скелет: власний цикл на Python</h2>
+<p>Близько 40 рядків. Це і є «ядро» з першої схеми: усе інше нарощується навколо нього.</p>
+<div class="codehead"><span class="note">Anthropic Python SDK, модель claude-opus-5-5</span><button class="copy" type="button" data-for="code1">Копіювати</button></div>
+<pre><code id="code1">import json
+import anthropic
+
+client = anthropic.Anthropic()
+
+TOOLS = [{
+    "name": "get_route",
+    "description": "Поточний маршрут водія: зупинки, ETA, затримки.",
+    "strict": True,
+    "input_schema": {
+        "type": "object",
+        "properties": {"driver_id": {"type": "string"}},
+        "required": ["driver_id"],
+        "additionalProperties": False,
+    },
+}]
+
+
+def run_tool(name: str, args: dict):
+    if name == "get_route":
+        return routes_repo.get(args["driver_id"])  # ваш код: БД, OR-Tools, API
+    raise ValueError(f"unknown tool {name}")
+
+
+def run_agent(goal: str, max_steps: int = 10) -> str:
+    messages = [{"role": "user", "content": goal}]
+    for _ in range(max_steps):                       # стоп-умова 1: ліміт кроків
+        resp = client.messages.create(
+            model="claude-opus-5-5",
+            max_tokens=16000,
+            system="Ти диспетчер доставок. Зміни маршрутів лише пропонуй, не застосовуй.",
+            tools=TOOLS,
+            messages=messages,
+        )
+        messages.append({"role": "assistant", "content": resp.content})
+        if resp.stop_reason != "tool_use":           # стоп-умова 2: відповідь або відмова
+            return "".join(b.text for b in resp.content if b.type == "text")
+        results = []
+        for block in resp.content:
+            if block.type != "tool_use":
+                continue
+            try:
+                out, is_error = run_tool(block.name, block.input), False
+            except Exception as exc:                 # помилку віддаємо моделі, а не ковтаємо
+                out, is_error = str(exc), True
+            results.append({
+                "type": "tool_result",
+                "tool_use_id": block.id,
+                "content": json.dumps(out, ensure_ascii=False, default=str),
+                "is_error": is_error,
+            })
+        messages.append({"role": "user", "content": results})  # усі результати одним повідомленням
+    return "Зупинено: вичерпано ліміт кроків"</code></pre>
+<p class="note">У продакшен варто додати: стрімінг, кешування стабільної частини промпту, fallback-модель, трейс кожного кроку, збереження <code>messages</code> у БД і виконання в Celery-задачі.</p>
+
+<h2 id="ideas">П'ять ідей агентів, актуальних зараз</h2>
+<p>Ринок у 2026 році винагороджує <b>вертикальних</b> агентів, які доводять роботу до результату в конкретній галузі, а не «асистентів для всього». За оцінкою Menlo Ventures, яку цитують огляди, вертикальний AI у 2025 році зібрав $3,5 млрд витрат підприємств, найбільше в охороні здоров'я та юриспруденції.</p>
+
+<section class="idea best" id="dispatch">
+<h3>Агент-диспетчер для AI Delivery Planner</h3>
+<p class="sub">Стежить за днем доставок і реагує на події: водій запізнюється, клієнт переніс вікно, прийшло термінове замовлення. Пропонує перепланування, пояснює його і чекає підтвердження.</p>
+<div class="chips"><span class="hi">Найкращий старт</span><span class="hi">Інструменти вже є</span><span>Агент + підтвердження людиною</span></div>
+<div class="two">
+<div><h4>Інструменти</h4><ul>
+<li><code>get_routes</code>, <code>get_driver_status</code>, <code>get_delivery</code></li>
+<li><code>simulate_replan</code> — OR-Tools із зафіксованими зупинками</li>
+<li><code>propose_change</code> → координатор натискає «застосувати»</li>
+<li><code>notify_customer</code> (чернетка повідомлення)</li>
+</ul></div>
+<div><h4>Чому зараз і де рів</h4><ul>
+<li>Replanner і guardrails у репозиторії вже є; агент об'єднує їх у цикл, що реагує на події.</li>
+<li>Рів: історія рішень координаторів як few-shot приклади та eval-набір.</li>
+</ul></div>
+</div>
+<div class="meter"><span>Складність</span><div class="track"><div class="fill" style="width:35%"></div></div><span>Повторне використання</span><div class="track"><div class="fill" style="width:80%"></div></div></div>
+</section>
+
+<section class="idea" id="tenders">
+<h3>Агент тендерів і грантів для малого бізнесу</h3>
+<p class="sub">Щодня проглядає Plataforma de Contratación del Sector Público і BDNS, відбирає тендери та гранти під профіль компанії, читає PDF-pliegos, складає чекліст вимог і чернетку заявки.</p>
+<div class="chips"><span class="hi">Сильний біль в Іспанії</span><span class="hi">Відкриті дані</span><span>Workflow + агент</span><span class="lo">Довгі документи</span></div>
+<div class="two">
+<div><h4>Інструменти</h4><ul>
+<li><code>search_tenders</code>, <code>search_grants</code> (BDNS API)</li>
+<li><code>read_document</code> — PDF із цитатами на сторінки</li>
+<li><code>company_profile</code> (RAG: досвід, сертифікати, обороти)</li>
+<li><code>draft_checklist</code>, <code>draft_section</code></li>
+</ul></div>
+<div><h4>Чому зараз і де рів</h4><ul>
+<li>Ви вже пройшли цей шлях вручну в дослідженні Bizkaia 2027, тож маєте готовий golden-кейс.</li>
+<li>Рів: база розібраних баз конкурсів і результатів (хто виграв, з якими балами).</li>
+<li>Ризик: помилка у вимозі коштує заявки, тому кожна вимога — з цитатою на джерело.</li>
+</ul></div>
+</div>
+<div class="meter"><span>Складність</span><div class="track"><div class="fill" style="width:60%"></div></div><span>Повторне використання</span><div class="track"><div class="fill" style="width:45%"></div></div></div>
+</section>
+
+<section class="idea" id="voice">
+<h3>Голосовий агент-реєстратор для сервісного бізнесу</h3>
+<p class="sub">Відповідає на дзвінки сантехніка, клініки чи автосервісу, з'ясовує проблему, записує на вільний слот і надсилає підтвердження.</p>
+<div class="chips"><span class="hi">Доведений попит</span><span>Агент реального часу</span><span class="lo">Затримка і якість мови</span></div>
+<div class="two">
+<div><h4>Інструменти</h4><ul>
+<li><code>find_slots</code> — розклад техніків (тут можна використати рушій планування)</li>
+<li><code>book_job</code>, <code>lookup_customer</code></li>
+<li><code>transfer_to_human</code> для складних випадків</li>
+</ul></div>
+<div><h4>Чому зараз і де рів</h4><ul>
+<li>Avoca (голосовий AI для field service) за повідомленнями залучила $125 млн за оцінки $1 млрд у 2К 2026.</li>
+<li>Ніша для вас — іспаномовний і баскський ринок плюс справжнє планування маршрутів, а не лише календар.</li>
+<li>Ризик: телефонія, затримка понад секунду вбиває розмову; ще й EU AI Act вимагає повідомляти людині, що вона говорить з AI.</li>
+</ul></div>
+</div>
+<div class="meter"><span>Складність</span><div class="track"><div class="fill" style="width:75%"></div></div><span>Повторне використання</span><div class="track"><div class="fill" style="width:40%"></div></div></div>
+</section>
+
+<section class="idea" id="interviewer">
+<h3>Агент-інтерв'юер на основі docs-education</h3>
+<p class="sub">Проводить mock-співбесіду з Python, system design чи AI: ставить питання з ваших туторіалів, уточнює, оцінює відповідь за рубрикою і складає план, що підтягнути.</p>
+<div class="chips"><span class="hi">Контент уже є</span><span class="hi">Особиста користь</span><span class="lo">Тісний ринок</span></div>
+<div class="two">
+<div><h4>Інструменти</h4><ul>
+<li><code>search_tutorials</code> (RAG по docs-education, pgvector)</li>
+<li><code>next_question</code> з урахуванням рівня та слабких тем</li>
+<li><code>grade_answer</code> — LLM-суддя за рубрикою</li>
+<li><code>save_progress</code></li>
+</ul></div>
+<div><h4>Чому зараз і де рів</h4><ul>
+<li>Банк питань в interview-ai вже згенерований; бракує рубрик оцінювання і циклу діалогу.</li>
+<li>Найкраще поле, щоб навчитися evals: якість оцінки відповіді легко перевіряти вручну.</li>
+<li>Рів слабкий (багато аналогів), тому це радше портфоліо, ніж SaaS.</li>
+</ul></div>
+</div>
+<div class="meter"><span>Складність</span><div class="track"><div class="fill" style="width:40%"></div></div><span>Повторне використання</span><div class="track"><div class="fill" style="width:60%"></div></div></div>
+</section>
+
+<section class="idea" id="compliance">
+<h3>Агент документації EU AI Act для малих SaaS</h3>
+<p class="sub">Проходить по продукту (README, код, промпти, потоки даних), визначає, які обов'язки AI Act можуть стосуватися, і готує чернетки: опис системи, повідомлення про AI для користувачів, реєстр ризиків.</p>
+<div class="chips"><span class="hi">Регуляторний тригер</span><span>Мультиагент: аналіз + письмо</span><span class="lo">Не юридична порада</span></div>
+<div class="two">
+<div><h4>Інструменти</h4><ul>
+<li><code>scan_repo</code> — де викликаються LLM, які дані йдуть назовні</li>
+<li><code>search_regulation</code> (RAG по тексту AI Act і настановах)</li>
+<li><code>draft_document</code> з посиланнями на статті</li>
+</ul></div>
+<div><h4>Чому зараз і де рів</h4><ul>
+<li>З 2 серпня 2026 застосовуються зобов'язання прозорості за статтею 50, штрафи до €15 млн або 3% обороту. Digital Omnibus змінив частину строків, тож дати треба відстежувати.</li>
+<li>Ризик: продукт має позиціонуватися як підготовка документів, а не як юридичний висновок.</li>
+</ul></div>
+</div>
+<div class="meter"><span>Складність</span><div class="track"><div class="fill" style="width:55%"></div></div><span>Повторне використання</span><div class="track"><div class="fill" style="width:30%"></div></div></div>
+</section>
+
+<h2 id="risks">Типові помилки</h2>
+<ul>
+<li><b>Агент там, де вистачило б workflow.</b> Кожен зайвий крок рішення моделі додає вартість, затримку і ще одне місце для помилки.</li>
+<li><b>20 інструментів одразу.</b> Модель плутається у схожих назвах. Краще мало широких, чітко описаних інструментів.</li>
+<li><b>Немає evals.</b> Без golden-набору будь-яка зміна промпту чи моделі — лотерея.</li>
+<li><b>Модель виконує незворотні дії сама.</b> Платежі, відправлення клієнтам, видалення — лише через «запропонувати → підтвердити».</li>
+<li><b>Довіра до вмісту документів.</b> Текст із PDF, листа чи вебсторінки може містити інструкції для агента (prompt injection). Це дані, а не команди.</li>
+<li><b>Ніхто не рахує вартість.</b> Ліміт кроків, ліміт бюджету на запуск і трейс вартості — з першого дня.</li>
+</ul>
+<div class="callout"><b>Як це пов'язати з попереднім дослідженням.</b> Агенти з цієї сторінки — це «AI-шар» поверх SaaS-ідей з <a href="../saas-ideas/index.html">дослідження про 5 ідей SaaS</a>. Агент-диспетчер і голосовий реєстратор природно продаються як модулі планувальника для домашнього догляду чи виїзних бригад.</div>
+
+<h2 id="sources">Джерела</h2>
+<ul class="note">
+<li>MCP і Agentic AI Foundation: <a href="https://aaif.io/llms-full.txt">aaif.io</a>, <a href="https://dev.to/alexmercedcoder/the-state-of-agentic-ai-standards-in-2026-mcp-a2a-webmcp-osi-and-the-protocol-stack-taking-3o2l">огляд стандартів 2026 (DEV)</a></li>
+<li>A2A, 150+ організацій: <a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year">Linux Foundation</a>; зрілість: <a href="https://www.oreilly.com/radar/the-interfaces-are-arriving/">O'Reilly Radar</a>; <a href="https://diginomica.com/what-googles-a2a-joining-agentic-ai-foundation-means-enterprise-agent-architecture">Diginomica</a></li>
+<li>Підходи до harness (Messages API, Tool Runner, Claude Agent SDK, Managed Agents): документація Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk">Agent SDK</a>, <a href="https://platform.claude.com/docs">platform.claude.com</a></li>
+<li>Вертикальні AI-агенти: <a href="https://www.crv.com/content/vertical-ai-agents">CRV</a>, <a href="https://siliconangle.com/2026/12/22/the-outcome-era-of-ai-belongs-to-the-specialists-10-vertical-ai-companies-to-know/">SiliconANGLE</a>, <a href="https://pub.towardsai.net/why-vertical-ai-agents-are-outperforming-general-ai-and-what-that-means-for-your-business-53bdef49de57">Towards AI (дані Menlo Ventures)</a>, <a href="https://www.bvp.com/assets/uploads/2026/01/BUILDING-VERTICAL-AI_PDF_BESSEMER_VENTURE_PARTNERS_BOOK_JANUARY_2026.pdf">Bessemer</a></li>
+<li>Avoca: <a href="https://algeriatech.news/?p=32095">algeriatech.news</a> (менш перевірене джерело)</li>
+<li>EU AI Act, стаття 50: <a href="https://commission.europa.eu/news-and-media/news/safer-and-more-transparent-ai-2026-08-02_en">Європейська комісія</a>, <a href="https://cooley.com/news/insight/2026/2026-08-03-eu-ai-act-transparency-obligations-take-effect-2-august-2026">Cooley</a>, <a href="https://knowledge.dlapiper.com/dlapiperknowledge/globalemploymentlatestdevelopments/2026/deployer-obligations-under-the-ai-act-implications-for-employers-from-2-august-2026">DLA Piper</a></li>
+</ul>
+<p class="disclaimer">Оцінки складності та повторного використання коду — моє судження на основі репозиторіїв ai-delivery-planner-backend і docs-education станом на 28.12.2026. Ринкові цифри взяті з оглядів і повідомлень у пресі, а не з аудитованої звітності. Розділ про AI Act не є юридичною консультацією.</p>
+</article>
+</div></main>
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.for).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Скопійовано'; }
+      catch (e) { b.textContent = 'Не вдалося'; }
+      setTimeout(() => { b.textContent = 'Копіювати'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>

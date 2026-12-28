@@ -881,9 +881,11 @@
 <h2 id="покроково-репозиторії">Покроково: репозиторії</h2>
 <p>Вісім найважливіших пунктів, разом приблизно 20 днів роботи до 10.02.2027. Розгорніть пункт, щоб побачити кроки. Пункт 5 (ліцензія та права) робіть <strong>першим</strong>: від нього залежать пункти 6 і 7, і він єдиний, який потребує ваших юридичних рішень, а не лише коду.</p>
 <div class="steps-summary">
+<p>Статус на 28.12.2026: ✅ зроблено · 🟡 частково · ⬜ ще не почато.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
+<th>Статус</th>
 <th>#</th>
 <th>Пункт</th>
 <th>Днів</th>
@@ -892,48 +894,56 @@
 </thead>
 <tbody>
 <tr>
+<td>🟡</td>
 <td>5</td>
-<td>Права й ліцензії: MIT → закриті права</td>
+<td>Права й ліцензії: MIT → закриті права — код готовий, лишились ваші рішення</td>
 <td>1 + ваші рішення</td>
 <td>02–05.01</td>
 </tr>
 <tr>
+<td>🟡</td>
 <td>6</td>
-<td>README і винесення tutorial-сайту</td>
+<td>README і винесення tutorial-сайту — лишились CHANGELOG і теги</td>
 <td>1</td>
 <td>05–06.01</td>
 </tr>
 <tr>
+<td>✅</td>
 <td>1</td>
 <td>Бенчмарк маршрутизації</td>
 <td>4–5</td>
 <td>06–12.01</td>
 </tr>
 <tr>
+<td>⬜</td>
 <td>2</td>
 <td>Точність LLM-парсингу</td>
 <td>3–4</td>
 <td>13–17.01</td>
 </tr>
 <tr>
+<td>⬜</td>
 <td>3</td>
 <td>R&amp;D-досьє</td>
 <td>2</td>
 <td>18–20.01</td>
 </tr>
 <tr>
+<td>⬜</td>
 <td>4</td>
 <td>Квантовий експеримент</td>
 <td>3</td>
 <td>21–24.01</td>
 </tr>
 <tr>
+<td>⬜</td>
 <td>8</td>
 <td>Безпека і GDPR</td>
 <td>1.5</td>
 <td>25–26.01</td>
 </tr>
 <tr>
+<td>⬜</td>
 <td>7</td>
 <td>Демо на даних Біскаї і відео</td>
 <td>2</td>
@@ -943,7 +953,7 @@
 </table></div>
 </div>
 <details class="step critical">
-<summary><span class="badge">Критично · зробити першим</span> 5. Права й ліцензії: як перейти з MIT на закриті права</summary>
+<summary>🟡 <span class="badge">Критично · зробити першим</span> 5. Права й ліцензії: як перейти з MIT на закриті права</summary>
 <p><strong>Що зараз.</strong> Обидва репозиторії публічні. У frontend лежить <code>LICENSE</code> з MIT, у backend ліцензії немає. Усі коміти ваші (перевірено по <code>git log</code> обох репо), форків немає (frontend: 0 форків, 3 зірки; backend: 0 форків, перевірено 28.12.2026).</p>
 <p><strong>Чому це важливо.</strong> У критерії «Innovación» (0–20 балів) прямо оцінюється «grado de protección» технології. Публічний код під MIT означає, що будь-хто може законно взяти й комерційно використати ваш frontend. Оцінювач прочитає це як «технологія не захищена».</p>
 <p><strong>Що треба знати заздалегідь.</strong></p>
@@ -955,10 +965,10 @@
 </ul>
 <p><strong>Кроки — ваші рішення (не код):</strong></p>
 <ol>
-<li><strong>Перевірте трудовий договір</strong> (і будь-які NDA чи IP-додатки) на положення про права на твори, створені поза роботою. Якщо формулювання широке або неясне, попросіть роботодавця письмово підтвердити, що AI Delivery Planner не належить компанії. Одного листа від HR чи керівника достатньо. Це найважливіший крок: оцінювач чи Beaz можуть спитати про походження коду.</li>
-<li><strong>Вирішіть щодо видимості.</strong> Рекомендація: обидва продуктові репо зробити <strong>private</strong>. Альтернатива: лишити публічним лише невелику демонстраційну частину. Для гранту приватний код плюс доступ на запит («repo access for evaluators on request») — стандартна практика.</li>
+<li>⬜ <strong>Перевірте трудовий договір</strong> (і будь-які NDA чи IP-додатки) на положення про права на твори, створені поза роботою. Якщо формулювання широке або неясне, попросіть роботодавця письмово підтвердити, що AI Delivery Planner не належить компанії. Одного листа від HR чи керівника достатньо. Це найважливіший крок: оцінювач чи Beaz можуть спитати про походження коду.</li>
+<li>🟡 <strong>Вирішіть щодо видимості.</strong> <em>Backend уже приватний; frontend — перевірте, чи теж змінено.</em> Рекомендація: обидва продуктові репо зробити <strong>private</strong>. Альтернатива: лишити публічним лише невелику демонстраційну частину. Для гранту приватний код плюс доступ на запит («repo access for evaluators on request») — стандартна практика.</li>
 <li>
-<p><strong>Вирішіть щодо реєстрації прав.</strong> Захист IP — допустима витрата в Área 1 і плюс до балів за інновацію. Можливі варіанти:</p>
+<p>⬜ <strong>Вирішіть щодо реєстрації прав.</strong> Захист IP — допустима витрата в Área 1 і плюс до балів за інновацію. Можливі варіанти:</p>
 <ul>
 <li><strong>Registro de la Propiedad Intelectual de Euskadi</strong> — реєстрація коду як твору. Найдешевший офіційний доказ авторства й дати (мито на офіційній сторінці — 3,95 €, сторінка без дати). Робіть <strong>першим</strong>.</li>
 <li><strong>Торгова марка</strong> — захищає назву, а не код. OEPM (Іспанія): ~128 € онлайн за 1-й клас + ~99 € за кожен наступний (тарифи 2024, звірте з таблицею 2026). EUIPO (весь ЄС): 850 € за 1 клас, +50 € за 2-й.</li>
@@ -992,11 +1002,11 @@
 </ol>
 <p><strong>Кроки — у репозиторіях:</strong></p>
 <ol>
-<li>Зробіть резервну копію з повною історією (вона ж доказ авторства):
+<li>✅ Зробіть резервну копію з повною історією (вона ж доказ авторства). <em>Зроблено: <code>personal-repo/ip-backups/</code> + <code>SHA256SUMS.txt</code>.</em>
    <pre class="highlight"><code class="language-bash">cd ai-delivery-planner-backend  &amp;&amp; git bundle create ../backup-backend-2027-01.bundle --all
 cd ../ai-delivery-planner-frontend &amp;&amp; git bundle create ../backup-frontend-2027-01.bundle --all
 shasum -a 256 ../backup-*.bundle   # хеші запишіть в IP-документ</code></pre></li>
-<li>Замініть <code>LICENSE</code> в обох репо закритим текстом, наприклад:
+<li>✅ Замініть <code>LICENSE</code> в обох репо закритим текстом, наприклад:
    <pre class="highlight"><code class="language-text">Copyright (c) 2026-2027 &lt;Ваше ім'я&gt;. All rights reserved.
 
 This software and its source code are proprietary and confidential.
@@ -1005,99 +1015,102 @@ in whole or in part, without the prior written permission of the copyright holde
 
 Versions of the frontend published before &lt;дата коміту&gt; were released under
 the MIT License; that licence continues to apply to those versions only.</code></pre></li>
-<li>Оновіть метадані:<ul>
+<li>✅ Оновіть метадані:<ul>
 <li>frontend <code>package.json</code>: додайте <code>"license": "UNLICENSED"</code> (<code>"private": true</code> уже є);</li>
-<li>backend <code>pyproject.toml</code>: <code>license = { text = "Proprietary" }</code> і класифікатор <code>"License :: Other/Proprietary License"</code>.</li>
+<li>backend <code>pyproject.toml</code>: <code>license = { text = "Proprietary" }</code> і класифікатор <code>"License :: Other/Proprietary License"</code>. <em>Зроблено в сучасному форматі: <code>license = "LicenseRef-Proprietary"</code> + <code>license-files</code>.</em></li>
 </ul>
 </li>
-<li>Додайте у README розділ <strong>«Licence»</strong>: «Proprietary. All rights reserved. Access for evaluators on request.»</li>
-<li>Згенеруйте перелік ліцензій залежностей → <code>THIRD_PARTY_LICENSES.md</code>:
+<li>✅ Додайте у README розділ <strong>«Licence»</strong>: «Proprietary. All rights reserved. Access for evaluators on request.»</li>
+<li>✅ Згенеруйте перелік ліцензій залежностей → <code>THIRD_PARTY_LICENSES.md</code>. <em>Зроблено власними скриптами (backend 94 пакети, frontend 77; GPL/AGPL немає) + тести в CI, що падають на copyleft:</em>
    <pre class="highlight"><code class="language-bash"># backend
 pip install pip-licenses &amp;&amp; pip-licenses --format=markdown --with-urls --order=license &gt; THIRD_PARTY_LICENSES.md
 # frontend
 npx license-checker --production --summary
 npx license-checker --production --markdown &gt; THIRD_PARTY_LICENSES.md</code></pre>
    Перевірте, що серед залежностей немає <strong>GPL/AGPL/LGPL</strong> (вони несумісні або обмежують закритий код). OR-Tools і Qiskit під Apache-2.0: для них достатньо зберегти NOTICE і текст ліцензії.</li>
-<li>Створіть <code>docs/legal/ip_statement.md</code> (в іспанській версії — «Declaración de titularidad»):<ul>
+<li>🟡 Створіть <code>docs/legal/ip_statement.md</code> (в іспанській версії — «Declaración de titularidad»):<ul>
 <li>автор і єдиний власник, період створення (перший коміт 2026-07-17, хеш першого коміту, кількість комітів);</li>
-<li>створено у власний час на власному обладнанні, не за завданням роботодавця (+ посилання на лист роботодавця, якщо отримали);</li>
+<li>⬜ створено у власний час на власному обладнанні, не за завданням роботодавця (+ посилання на лист роботодавця, якщо отримали) — <em>у документі стоїть <code>[TO CONFIRM]</code>, заповніть самі;</em></li>
 <li>сторонні компоненти й ліцензії (посилання на <code>THIRD_PARTY_LICENSES.md</code>);</li>
 <li>історія ліцензій: frontend був під MIT до дати X, далі proprietary;</li>
 <li>внесок IP у діяльність: як autónomo права лишаються за вами як фізособою, окремий договір не потрібен. <strong>При створенні SL</strong> знадобиться договір передачі (cesión) або ліцензії від вас до SL. Обговоріть його з asesor до того, як створювати компанію;</li>
-<li>хеші архівів <code>git bundle</code> і дата позначки часу чи реєстрації.</li>
+<li>хеші архівів <code>git bundle</code> ✅ і дата позначки часу чи реєстрації ⬜.</li>
 </ul>
 </li>
-<li>Закомітьте все це <strong>до</strong> зміни видимості, щоб в історії був чіткий момент переходу.</li>
-<li>Змініть видимість: GitHub → репозиторій → <strong>Settings → General → Danger Zone → Change visibility → Private</strong>. Зробіть це для backend <strong>лише після</strong> пункту 6 (винесення туторіалів).</li>
-<li>Перевірте інтеграції після зміни: деплой Vercel (frontend) і GitHub Actions → Fly.io (backend) мають працювати, бо Actions на приватних репо безкоштовні в межах ліміту хвилин. Зробіть тестовий push.</li>
-<li>Майбутні підрядники (на них іде грант!): у кожному договорі має бути пункт про <strong>cesión de derechos de explotación</strong> на результат роботи на вашу користь. Інакше права на зовнішню розробку лишаться в підрядника.</li>
+<li>✅ Закомітьте все це <strong>до</strong> зміни видимості, щоб в історії був чіткий момент переходу.</li>
+<li>🟡 Змініть видимість (<em>backend ✅, frontend — перевірте</em>): GitHub → репозиторій → <strong>Settings → General → Danger Zone → Change visibility → Private</strong>. Зробіть це для backend <strong>лише після</strong> пункту 6 (винесення туторіалів).</li>
+<li>⬜ Перевірте інтеграції після зміни (<em>подивіться вкладку Actions в обох репо після останніх пушів</em>): деплой Vercel (frontend) і GitHub Actions → Fly.io (backend) мають працювати, бо Actions на приватних репо безкоштовні в межах ліміту хвилин. Зробіть тестовий push.</li>
+<li>⬜ Майбутні підрядники (на них іде грант!): у кожному договорі має бути пункт про <strong>cesión de derechos de explotación</strong> на результат роботи на вашу користь. Інакше права на зовнішню розробку лишаться в підрядника.</li>
 </ol>
 <p><strong>Результат для заявки:</strong> у memoria з'являється рядок «Software propietario, titularidad única del promotor, registrado en … / sellado de tiempo …, licencias de terceros verificadas (permisivas)».</p>
 </details>
 <details class="step">
-<summary><span class="badge">P0</span> 6. README backend і винесення tutorial-сайту</summary>
+<summary>🟡 <span class="badge">P0</span> 6. README backend і винесення tutorial-сайту</summary>
 <p><strong>Проблема.</strong> <code>README.md</code> у <code>main</code> досі каже «scaffold: stub signatures and docstrings, not working business logic» і посилається на репо <code>ai-delivery-planner-infra</code>, якого не існує. Поруч із продуктом лежить великий навчальний сайт <code>docs/</code>. Оцінювач, який відкриє репо, побачить «навчальний проєкт».</p>
 <p><strong>Кроки:</strong></p>
 <ol>
-<li>Створіть новий публічний репо для туторіалів (наприклад <code>dev-tutorials</code>) і перенесіть туди <code>docs/</code> з історією:
+<li>✅ Створіть новий публічний репо для туторіалів (наприклад <code>dev-tutorials</code>) і перенесіть туди <code>docs/</code> з історією. <em>Зроблено: <code>docs-education</code> (35 комітів історії); увімкніть у ньому Pages: <code>main</code>, <code>/ (root)</code>.</em>
    <pre class="highlight"><code class="language-bash">cd ai-delivery-planner-backend
 git switch docs
 git subtree split --prefix=docs -b docs-only
 git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code></pre>
    У новому репо: Settings → Pages → гілка <code>main</code>, папка <code>/</code> (root). Посилання на туторіали зміниться на <code>serhiikoziy.github.io/dev-tutorials/</code>, тож оновіть їх там, де ви ними ділилися.</li>
-<li>У backend видаліть <code>docs/</code> з гілок <code>main</code> і <code>docs</code> (або видаліть гілку <code>docs</code> після перенесення). Переконайтеся, що туторіали не містять анонімізованого, але впізнаваного коду роботодавця.</li>
-<li>Перепишіть <code>README.md</code> за структурою:<ul>
+<li>✅ У backend видаліть <code>docs/</code> з гілок <code>main</code> і <code>docs</code> (або видаліть гілку <code>docs</code> після перенесення). Переконайтеся, що туторіали не містять анонімізованого, але впізнаваного коду роботодавця.</li>
+<li>✅ Перепишіть <code>README.md</code> за структурою:<ul>
 <li><strong>What it is</strong>: 2 речення (last-mile route planning для МСП: AI-парсинг брудних замовлень + VRP + дослідницький квантовий модуль);</li>
 <li><strong>Status</strong>: таблиця зрілості модулів (production / prototype / research / planned) — візьміть з аудиту;</li>
 <li><strong>Architecture</strong>: схема (FastAPI → services → PostgreSQL, Celery/Redis, OpenAI, Google Geocoding, OR-Tools, Qiskit/IBM);</li>
 <li><strong>Results</strong>: посилання на бенчмарки (пункти 1, 2, 4), щойно вони з'являться;</li>
-<li><strong>R&amp;D</strong>: посилання на <code>docs/rd/</code>;</li>
-<li><strong>Quick start</strong>: <code>docker compose up</code>, <code>.env.example</code>, <code>seed_demo.py</code>;</li>
+<li>⬜ <strong>R&amp;D</strong>: посилання на <code>docs/rd/</code> (<em>з'явиться разом із пунктом 3</em>);</li>
+<li>🟡 <strong>Quick start</strong>: <code>docker compose up</code>, <code>.env.example</code>, <code>seed_demo.py</code> (<em>є virtualenv і Docker; <code>seed_demo.py</code> — з пунктом 7</em>);</li>
 <li><strong>Licence</strong>: Proprietary.</li>
 </ul>
 </li>
-<li>Додайте <code>CHANGELOG.md</code> і git-теги: <code>v0.1.0</code> = MVP (07.2026), <code>v0.2.0</code> = quantum (10.2026), <code>v0.3.0</code> = benchmarks (01.2027). Це видима хронологія розробки.</li>
+<li>⬜ Додайте <code>CHANGELOG.md</code> і git-теги: <code>v0.1.0</code> = MVP (07.2026), <code>v0.2.0</code> = quantum (10.2026), <code>v0.3.0</code> = benchmarks (01.2027). Це видима хронологія розробки.</li>
 </ol>
 </details>
 <details class="step">
-<summary><span class="badge">P0</span> 1. Бенчмарк маршрутизації (Solomon, CVRPLIB) проти базового OR-Tools</summary>
-<p><strong>Навіщо.</strong> Це головний доказ «вимірюваного результату». Зараз у репо немає жодної цифри якості.</p>
+<summary>✅ <span class="badge">P0</span> 1. Бенчмарк маршрутизації (Solomon, CVRPLIB) проти базового OR-Tools</summary>
+<p><strong>Навіщо.</strong> Це головний доказ «вимірюваного результату».</p>
+<blockquote>
+<p><strong>Зроблено 28.12.2026.</strong> 149 інстансів, 596 запусків. Продукт (5 с): допустимий розв'язок у 149/149, середній відрив від BKS <strong>5,0 %</strong> (3,2 % за 30 с), маршрути на <strong>27 %</strong> коротші за «найближчу точку». Звіт: <code>docs/rd/results/2026-12_vrp_benchmark.md</code> (з резюме іспанською). Нижче — що зроблено за планом і що лишилось.</p>
+</blockquote>
 <p><strong>Кроки:</strong></p>
 <ol>
-<li>Структура:
+<li>✅ Структура:
    <pre class="highlight"><code class="language-text">benchmarks/vrp/
   datasets/        # завантажені інстанси + README з джерелами й ліцензіями
   loaders.py       # Solomon (.txt) і CVRPLIB (.vrp) → внутрішня модель задачі
   baselines.py     # nearest-neighbour; OR-Tools default (лише перший розв'язок)
   run.py           # CLI: --dataset --time-limit --seeds --out results/
   results/         # *.csv (закомічені) + summary.md</code></pre></li>
-<li>Дані:<ul>
-<li>Solomon VRPTW: 56 інстансів по 100 клієнтів (класи C1, C2, R1, R2, RC1, RC2), відомі найкращі розв'язки (BKS) публікує SINTEF;</li>
-<li>Gehring–Homberger: 200–400 клієнтів — для перевірки масштабування;</li>
-<li>CVRPLIB (набори A, B, X): CVRP без часових вікон, з BKS.</li>
+<li>🟡 Дані:<ul>
+<li>✅ Solomon VRPTW: 56 інстансів по 100 клієнтів (класи C1, C2, R1, R2, RC1, RC2), відомі найкращі розв'язки (BKS) публікує SINTEF (<em>узято з CVRPLIB, мінімізація відстані</em>);</li>
+<li>⬜ Gehring–Homberger: 200–400 клієнтів — для перевірки масштабування;</li>
+<li>✅ CVRPLIB (набори A, B, X): CVRP без часових вікон, з BKS (<em>X — лише до 300 клієнтів, 43 зі 100</em>).</li>
 </ul>
 </li>
 </ol>
 <p>Зберіть у <code>datasets/README.md</code> URL, дату завантаження й ліцензію кожного набору.
-3. Адаптер. Солвер зараз бере haversine-відстані з координат. Для бенчмарку додайте можливість передати <strong>готову матрицю відстаней</strong> (евклідова для Solomon/CVRPLIB). Знадобиться й для дорожньої матриці (OSRM) у майбутньому.
-4. Конфігурації для порівняння:
+3. ✅ Адаптер. Солвер зараз бере haversine-відстані з координат. Для бенчмарку додайте можливість передати <strong>готову матрицю відстаней</strong> (евклідова для Solomon/CVRPLIB). Знадобиться й для дорожньої матриці (OSRM) у майбутньому.
+4. ✅ Конфігурації для порівняння:
     - A: nearest-neighbour (наївний baseline);
     - B: OR-Tools, лише PATH_CHEAPEST_ARC, без метаевристики;
-    - C: ваш конвеєр (GUIDED_LOCAL_SEARCH) з лімітами 5 с / 30 с / 120 с;
-    - D (опційно): інша стратегія першого розв'язку чи метаевристика — як експеримент.
-5. Метрики в CSV (рядок = інстанс × конфігурація × seed):
+    - C: ваш конвеєр (GUIDED_LOCAL_SEARCH) з лімітами 5 с / 30 с / 120 с (<em>зроблено 5 с і 30 с</em>);
+    - ⬜ D (опційно): інша стратегія першого розв'язку чи метаевристика — як експеримент.
+5. 🟡 Метрики в CSV (рядок = інстанс × конфігурація × seed):
     - кількість машин, загальна відстань, <strong>gap до BKS у %</strong>;
     - час розв'язання, кількість порушених часових вікон чи місткості;
-    - 3–5 seed-ів, щоб показати стабільність (середнє ± std).
-6. Відтворюваність: <code>make bench-vrp</code> або <code>python -m benchmarks.vrp.run --all</code>; зафіксуйте версії (<code>ortools==…</code>), CPU, дату. Додайте розумний timeout на весь прогін.
-7. Звіт <code>docs/rd/results/2027-01_vrp_benchmark.md</code>:
+    - ⬜ 3–5 seed-ів, щоб показати стабільність (середнє ± std) — <em>поки один запуск на пару</em>.
+6. ✅ Відтворюваність: <code>make bench-vrp</code> або <code>python -m benchmarks.vrp.run --all</code>; зафіксуйте версії (<code>ortools==…</code>), CPU, дату. Додайте розумний timeout на весь прогін.
+7. ✅ Звіт <code>docs/rd/results/2027-01_vrp_benchmark.md</code> (<em>файл: <code>2026-12_vrp_benchmark.md</code></em>):
     - таблиця за класами Solomon (середній gap, час);
-    - 2 графіки: gap vs time limit і порівняння з baseline;
+    - 🟡 2 графіки: gap vs time limit і порівняння з baseline (<em>зроблено один: відрив за наборами й методами</em>);
     - чесні висновки: де конвеєр слабкий (наприклад, R2 з широкими вікнами);
     - 1 сторінка executive summary <strong>іспанською</strong> — вона піде в додаток до memoria.</p>
 </details>
 <details class="step">
-<summary><span class="badge">P0</span> 2. Тест точності LLM-парсингу (ES / EU / EN)</summary>
+<summary>⬜ <span class="badge">P0</span> 2. Тест точності LLM-парсингу (ES / EU / EN)</summary>
 <p><strong>Навіщо.</strong> Без вимірювань LLM-модуль виглядає як «просто виклик API». З вимірюванням це гібридний конвеєр із перевіреною якістю на реальних брудних даних.</p>
 <p><strong>Кроки:</strong></p>
 <ol>
@@ -1126,7 +1139,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 </ol>
 </details>
 <details class="step">
-<summary><span class="badge">P0</span> 3. R&amp;D-досьє: технічна невизначеність, ADR, журнал експериментів</summary>
+<summary>⬜ <span class="badge">P0</span> 3. R&amp;D-досьє: технічна невизначеність, ADR, журнал експериментів</summary>
 <p><strong>Навіщо.</strong> Показує систематичну дослідницьку роботу, а не звичайне програмування. Ці документи також потрібні для кваліфікації I+D у Beaz і для memoria.</p>
 <p><strong>Кроки:</strong></p>
 <ol>
@@ -1156,7 +1169,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 4. Окремо від репо, в таблиці: облік годин R&amp;D vs клієнтська робота (дата, задача, години, категорія). Він знадобиться для BEAZ і пізніше для SL.</p>
 </details>
 <details class="step">
-<summary><span class="badge">P1</span> 4. Чесний квантовий експеримент (QAOA проти класичних методів, 8–12 кубітів)</summary>
+<summary>⬜ <span class="badge">P1</span> 4. Чесний квантовий експеримент (QAOA проти класичних методів, 8–12 кубітів)</summary>
 <p><strong>Навіщо.</strong> На 12 кубітах повний перебір займає мілісекунди, тож квантової переваги немає за побудовою. Якщо подати модуль як «квантову оптимізацію для клієнтів», технічний експерт його розвалить. Подайте його як <strong>дослідницьку лінію з вимірюваною якістю</strong> і гарантованим класичним fallback.</p>
 <p><strong>Кроки:</strong></p>
 <ol>
@@ -1183,7 +1196,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 </ol>
 </details>
 <details class="step">
-<summary><span class="badge">P2</span> 8. Безпека: JWT_SECRET і документ про GDPR</summary>
+<summary>⬜ <span class="badge">P2</span> 8. Безпека: JWT_SECRET і документ про GDPR</summary>
 <p><strong>Проблема.</strong> <code>app/core/config.py</code> має <code>JWT_SECRET: str = "change-me"</code>, і застосунок у production з ним стартує. Адреси, імена й телефони одержувачів ідуть в OpenAI, але немає документа про обробку персональних даних.</p>
 <p><strong>Кроки — код:</strong></p>
 <ol>
@@ -1210,7 +1223,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 </ol>
 </details>
 <details class="step">
-<summary><span class="badge">P1</span> 7. Демо на даних Біскаї і відео на 3 хвилини</summary>
+<summary>⬜ <span class="badge">P1</span> 7. Демо на даних Біскаї і відео на 3 хвилини</summary>
 <p><strong>Навіщо.</strong> Консультант Beaz чи оцінювач має побачити робочий продукт за 5 хвилин, без реєстрації й без вашої участі.</p>
 <p><strong>Кроки:</strong></p>
 <ol>
