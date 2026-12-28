@@ -188,6 +188,51 @@ The procedure is run by the Servicio de Promoción Empresarial (DFB, Departament
 - The program-page contact (reported as enpresasustapena@bizkaia.eus / 94 406 80 08) is unverified because bizkaia.eus was captcha-blocked.
 - No official statement was found that Beaz gives free pre-application review specifically for this call. It is likely, given its role, but unconfirmed.
 
+## 8. Obligations and reintegro: what must be repaid, and when
+
+### Takeaway
+The grant does not have to be repaid because the product fails commercially. Repayment, or loss of the right to be paid, follows only from not executing or not justifying the project, or from breaking a condition of the bases or the resolution. Área 1 has no result targets (revenue, jobs), no fixed "keep the activity in Bizkaia for N years" rule, and no obligation to create a company. The one location rule is the anti-relocation clause (deslocalización, 3-year window).
+
+### Cited Findings
+- Grounds: "Procederá el reintegro de la subvención recibida y la exigencia del interés de demora correspondiente desde el momento del pago… y, en su caso, la pérdida del derecho al cobro" when (a) "se incumpla alguna de las obligaciones o condiciones establecidas en las presentes bases, en las condiciones particulares de la resolución de la concesión o en la normativa de aplicación", or (b) on the causes in art. 33 of Norma Foral 5/2005 or Decreto Foral 34/2010. Interest is set by art. 34 NF 5/2005, and the procedure by title II NF 5/2005 and title III DF 34/2010 — [Decree 2027, Base 23.1–23.4](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+- Graduation — [Decree 2027, Base 23.5](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689):
+  - (a) no expense committed within the period: "pérdida total de la subvención concedida".
+  - (b) partial expense: loss only of the part not spent, "siempre que dicha disposición parcial no impida la consecución del objeto"; "La disposición total del gasto con baja respecto al presupuesto no supondrá incumplimiento".
+  - (c) execution deadline missed: repay with interest, but limited to the part not done in time if partial execution still achieves the object.
+  - (d) partial non-execution or non-justification: proportional, "atendiendo a la entidad y grado de incumplimiento".
+  - (e) over-financing through other aid (art. 18.3 NF 5/2005) or exceeding de minimis: repay the excess plus interest.
+  - (f) difusión, transparency, co-official languages, gender equality: "hasta un máximo del 10% de la subvención concedida".
+  - (g) other obligations: total or partial, proportional to relevance for the purpose and the harm to the public interest.
+  - (h) target-type partial breaches (programme duration, number of startups, hours…) are listed **only for Área 4**.
+- Voluntary repayment is accepted only before the justification deadline. After it, an ex officio reintegro procedure starts — [Decree 2027, Base 24](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+- Beneficiary obligations — [Decree 2027, Base 44](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689):
+  - (a) "Cumplir el objetivo, ejecutar el proyecto, realizar la actividad… que fundamenta la concesión";
+  - (b) justify requirements, activity and purpose;
+  - (c) publicity of the grant;
+  - (d) active publicity (NF 1/2016) only at ≥ €100k a year or ≥ 40% of income from foral aid (≥ €5k);
+  - (e) both co-official languages in public activities and materials of the project;
+  - (f) gender perspective, non-sexist language;
+  - (g, h) accounting records, and keep supporting documents while they can be audited;
+  - (j) report any change in circumstances considered at award;
+  - (k, l) cooperate with checks (refusal counts as obstruction under art. 33 NF 5/2005);
+  - (m) "No incurrir en deslocalización empresarial".
+- Deslocalización (art. 2 NF 7/2007): (a) "el cese o una reducción significativa de la actividad de la empresa en el Territorio Histórico de Bizkaia" and (b) simultaneously, "o en el plazo de los tres años inmediatos anteriores o posteriores", the same activity is carried on outside Bizkaia by the same or a linked entity (art. 42 Código de Comercio / NF 11/2013) — [Decree 2027, Definitions, item 14](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+- Requirements (padrón in Bizkaia, tax and Social Security up to date, etc.) "deberán cumplirse a fecha de finalización del plazo de presentación de solicitudes y mantenerse hasta el momento de la concesión y los pagos" — [Decree 2027, Base 3.2](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+- Company creation is optional: "en caso de proceder a la constitución de una nueva empresa", it must meet 3.2.b (domicile in Bizkaia), and the promoter must hold equity — [Decree 2027, Base 3.2.e](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689). Subrogation to the new company is allowed on request — [Decree 2027, Base 33.4](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+- Deadlines: execution 01.01.2026–31.12.2028, with an extension of at most 4 months — [Decree 2027, Base 37](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689). Final justification within 3 months of the end and "siempre antes del 31 de enero del 2029". Intermediate justifications are possible at ≥ 20% and ≥ 40% of expenses — [Decree 2027, Base 38](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+- Indicators may be requested for 5 years after the project — [Decree 2027, Base 27](https://www.infosubvenciones.es/bdnstrans/api/convocatorias/documentos?idDocumento=1576689)
+
+### Inferences
+- Commercial failure (no sales, project closed) is not a listed ground. The risk is ending up with a project the evaluator judges as not achieving its "objeto" under 23.5.b/c. So the memoria should promise a few concrete, deliverable outputs (reports, prototype, benchmark results), not revenue figures.
+- Closing the activity is safe; moving the same activity out of Bizkaia (yourself or through a linked company) within about 3 years is what triggers recovery.
+- Leaving Bizkaia (padrón) or falling into tax or Social Security debt before the last payment would block payment, because the requirements must hold "hasta… los pagos".
+- Not creating an SL has no stated consequence for Área 1, but it limits a later Área 2 application.
+
+### Gaps
+- Art. 33 NF 5/2005 and DF 34/2010 (the general grounds the bases refer to) were not read.
+- The "condiciones particulares" of an individual resolution are unknown until award, and they can add obligations.
+- Whether the 5-year indicator requests (Base 27) carry any sanction is not stated in the bases.
+
 ## Confirmed 2027 vs inferred / 2026-only
 - CONFIRMED for 2027 (decree text + BDNS): decree number and date, budgets, window, channel, beneficiaries, IAE ≥ 2025, expenses, period 2026–2028, intensity tables, €85k Área 2 cap, criteria and thresholds, documents, justification by 31 Jan 2029, payment via Beaz, de minimis €300k, compatibility with SPRI Ekintzaile.
 - CHANGES from 2025, per the AFM summary: the IAE cutoff moved from 1 Jan 2023 (2025) to 1 Jan 2025 (2027), and the expense window from 2024–2026 to 2026–2028. The 2026 edition used IAE ≥ 1 Jan 2024 per search snippet (unverified).
