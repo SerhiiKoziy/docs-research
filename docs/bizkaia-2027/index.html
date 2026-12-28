@@ -936,9 +936,9 @@
 <td>21–24.01</td>
 </tr>
 <tr>
-<td>⬜</td>
+<td>🟡</td>
 <td>8</td>
-<td>Безпека і GDPR</td>
+<td>Безпека і GDPR — код і документи в PR, лишились DPA й секрети</td>
 <td>1.5</td>
 <td>25–26.01</td>
 </tr>
@@ -1196,20 +1196,21 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 </ol>
 </details>
 <details class="step">
-<summary>⬜ <span class="badge">P2</span> 8. Безпека: JWT_SECRET і документ про GDPR</summary>
+<summary>🟡 <span class="badge">P2</span> 8. Безпека: JWT_SECRET і документ про GDPR</summary>
 <p><strong>Проблема.</strong> <code>app/core/config.py</code> має <code>JWT_SECRET: str = "change-me"</code>, і застосунок у production з ним стартує. Адреси, імена й телефони одержувачів ідуть в OpenAI, але немає документа про обробку персональних даних.</p>
+<p><em>Зроблено в гілках <code>feat/security-gdpr</code> (backend і frontend), PR ще треба відкрити й змерджити. Додатково: перехід з python-jose на PyJWT, токени не пишуться в логи в production, скрипт видалення даних організації, позначка «AI-generated» у UI, оновлення react-router 7.</em></p>
 <p><strong>Кроки — код:</strong></p>
 <ol>
-<li>У <code>Settings</code> додайте валідатор (pydantic <code>model_validator(mode="after")</code>): якщо <code>ENVIRONMENT == "production"</code> і <code>JWT_SECRET</code> порожній, дорівнює <code>"change-me"</code> або коротший за 32 символи — <strong>кинути помилку при старті</strong>. Також у production вимикати <code>DEBUG</code>.</li>
-<li>Тест: <code>test_config_rejects_default_secret_in_production</code>.</li>
-<li>Переконайтеся, що на Fly секрет справжній: <code>fly secrets list</code>; за потреби <code>fly secrets set JWT_SECRET=$(openssl rand -hex 32)</code> (усі користувачі розлогіняться — це нормально).</li>
-<li><code>.github/dependabot.yml</code> для pip, npm і GitHub Actions; у CI додайте <code>pip-audit</code> і <code>npm audit --audit-level=high</code>.</li>
-<li><code>SECURITY.md</code>: куди повідомляти про вразливості, які версії підтримуються.</li>
-<li>Мінімізація даних: перед відправкою в LLM прибирайте імена й телефони, якщо вони не потрібні для парсингу (відправляйте лише адресу й нотатки).</li>
+<li>✅ У <code>Settings</code> додайте валідатор (pydantic <code>model_validator(mode="after")</code>): якщо <code>ENVIRONMENT == "production"</code> і <code>JWT_SECRET</code> порожній, дорівнює <code>"change-me"</code> або коротший за 32 символи — <strong>кинути помилку при старті</strong>. Також у production вимикати <code>DEBUG</code>.</li>
+<li>✅ Тест: <code>test_config_rejects_default_secret_in_production</code>.</li>
+<li>⬜ Переконайтеся, що на Fly секрет справжній: <code>fly secrets list</code>; за потреби <code>fly secrets set JWT_SECRET=$(openssl rand -hex 32)</code> (усі користувачі розлогіняться — це нормально).</li>
+<li>✅ <code>.github/dependabot.yml</code> для pip, npm і GitHub Actions; у CI додайте <code>pip-audit</code> і <code>npm audit --audit-level=high</code>.</li>
+<li>✅ <code>SECURITY.md</code>: куди повідомляти про вразливості, які версії підтримуються.</li>
+<li>✅ Мінімізація даних: перед відправкою в LLM прибирайте імена й телефони, якщо вони не потрібні для парсингу (відправляйте лише адресу й нотатки).</li>
 </ol>
 <p><strong>Кроки — документи:</strong></p>
 <ol>
-<li><code>docs/legal/data_flow_gdpr.md</code>:<ul>
+<li>✅ <code>docs/legal/data_flow_gdpr.md</code>:<ul>
 <li>які персональні дані обробляються (адреси, імена й телефони одержувачів, email користувачів);</li>
 <li>хто їх обробляє (процесори): OpenAI (США), Google Maps Geocoding, Fly.io (регіон <code>fra</code>), Vercel, Gmail SMTP;</li>
 <li>правова підстава: виконання договору з клієнтом; ви — <strong>encargado del tratamiento</strong> для даних одержувачів, клієнт — responsable;</li>
@@ -1217,9 +1218,9 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 <li>передачі за межі ЄС і гарантії (Data Processing Agreement OpenAI, стандартні договірні положення).</li>
 </ul>
 </li>
-<li>Підпишіть DPA з OpenAI (доступний у налаштуваннях організації). Перевірте, що API-дані не використовуються для навчання (за замовчуванням ні) і чи доступне розміщення даних в ЄС.</li>
-<li>Шаблон договору обробки даних (contrato de encargado) для пілотних клієнтів і сторінка Privacy Policy на landing іспанською.</li>
-<li>Коротка примітка про EU AI Act: планування маршрутів — система низького ризику, достатньо обов'язку прозорості («рекомендації згенеровано AI, рішення за диспетчером»).</li>
+<li>⬜ Підпишіть DPA з OpenAI (доступний у налаштуваннях організації). Перевірте, що API-дані не використовуються для навчання (за замовчуванням ні) і чи доступне розміщення даних в ЄС.</li>
+<li>🟡 Шаблон договору обробки даних (contrato de encargado) для пілотних клієнтів і сторінка Privacy Policy на landing іспанською.</li>
+<li>✅ Коротка примітка про EU AI Act: планування маршрутів — система низького ризику, достатньо обов'язку прозорості («рекомендації згенеровано AI, рішення за диспетчером»).</li>
 </ol>
 </details>
 <details class="step">
