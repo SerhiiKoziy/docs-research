@@ -2,7 +2,7 @@
 """Render a Markdown report into a themed docs/ page.
 
 Usage: python3 scripts/build_report.py reports/<title>.md docs/<folder>/index.html
-Needs: pip install markdown
+Needs: pip install markdown pymdown-extensions
 """
 import html
 import re
@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import markdown
+import markdown.extensions.toc
 
 PAGE = """<!DOCTYPE html>
 <html lang="uk">
@@ -44,10 +45,34 @@ PAGE = """<!DOCTYPE html>
 """
 
 
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+\.)\s")
+
+
+def loosen_lists(text: str) -> str:
+    """Python-Markdown needs a blank line before a list; GitHub-style reports often omit it."""
+    out, in_fence, prev = [], False, ""
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        nested = re.match(r"^ {2,3}([-*+] .*)$", line)
+        if not in_fence and nested:
+            # GitHub nests at 2-3 spaces, Python-Markdown needs 4 and a blank line after a paragraph
+            if prev.strip() and not LIST_ITEM.match(prev):
+                out.append("")
+            line = "    " + nested.group(1)
+        if (not in_fence and LIST_ITEM.match(line) and not line.startswith((" ", "\t"))
+                and prev.strip() and not LIST_ITEM.match(prev) and not prev.startswith((" ", "\t", "|", "<"))):
+            out.append("")
+        out.append(line)
+        prev = line
+    return "\n".join(out) + "\n"
+
+
 def main(src: str, dst: str) -> None:
-    text = Path(src).read_text(encoding="utf-8")
-    md = markdown.Markdown(extensions=["tables", "toc", "fenced_code", "sane_lists"],
-                           extension_configs={"toc": {"toc_depth": "2-2"}})
+    text = loosen_lists(Path(src).read_text(encoding="utf-8"))
+    md = markdown.Markdown(extensions=["tables", "toc", "pymdownx.superfences", "sane_lists", "md_in_html"],
+                           extension_configs={"toc": {"toc_depth": "2-2",
+                                                      "slugify": markdown.extensions.toc.slugify_unicode}})
     body = md.convert(text)
     # wrap tables so they scroll on mobile
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
