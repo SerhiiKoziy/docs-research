@@ -901,9 +901,9 @@
 <td>02–05.01</td>
 </tr>
 <tr>
-<td>🟡</td>
+<td>✅</td>
 <td>6</td>
-<td>README і винесення tutorial-сайту — лишились CHANGELOG і теги</td>
+<td>README і винесення tutorial-сайту (посилання на R&amp;D-досьє додасться з пунктом 3)</td>
 <td>1</td>
 <td>05–06.01</td>
 </tr>
@@ -1045,7 +1045,7 @@ npx license-checker --production --markdown &gt; THIRD_PARTY_LICENSES.md</code><
 <p><strong>Результат для заявки:</strong> у memoria з'являється рядок «Software propietario, titularidad única del promotor, registrado en … / sellado de tiempo …, licencias de terceros verificadas (permisivas)».</p>
 </details>
 <details class="step">
-<summary>🟡 <span class="badge">P0</span> 6. README backend і винесення tutorial-сайту</summary>
+<summary>✅ <span class="badge">P0</span> 6. README backend і винесення tutorial-сайту</summary>
 <p><strong>Проблема.</strong> <code>README.md</code> у <code>main</code> досі каже «scaffold: stub signatures and docstrings, not working business logic» і посилається на репо <code>ai-delivery-planner-infra</code>, якого не існує. Поруч із продуктом лежить великий навчальний сайт <code>docs/</code>. Оцінювач, який відкриє репо, побачить «навчальний проєкт».</p>
 <p><strong>Кроки:</strong></p>
 <ol>
@@ -1066,7 +1066,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 <li><strong>Licence</strong>: Proprietary.</li>
 </ul>
 </li>
-<li>⬜ Додайте <code>CHANGELOG.md</code> і git-теги: <code>v0.1.0</code> = MVP (07.2026), <code>v0.2.0</code> = quantum (10.2026), <code>v0.3.0</code> = benchmarks (01.2027). Це видима хронологія розробки.</li>
+<li>✅ Додайте <code>CHANGELOG.md</code> і git-теги: <code>v0.1.0</code> = MVP (07.2026), <code>v0.2.0</code> = quantum (10.2026), <code>v0.3.0</code> = benchmarks (01.2027). Це видима хронологія розробки. <em>Зроблено в обох репо: <code>v0.1.0</code> MVP (21–22.07.2026), <code>v0.2.0</code> quantum (21.10.2026), <code>v1.0.0</code> ролі й скидання пароля (09.11.2026; у frontend — остання версія під MIT), <code>v1.1.0</code> закрита ліцензія + бенчмарки (28.12.2026). Нумерацію підлаштовано під уже наявний тег <code>v1.0.0</code>.</em></li>
 </ol>
 </details>
 <details class="step">

@@ -262,7 +262,7 @@
 | Статус | # | Пункт | Днів | Коли |
 |---|---|---|---|---|
 | 🟡 | 5 | Права й ліцензії: MIT → закриті права — код готовий, лишились ваші рішення | 1 + ваші рішення | 02–05.01 |
-| 🟡 | 6 | README і винесення tutorial-сайту — лишились CHANGELOG і теги | 1 | 05–06.01 |
+| ✅ | 6 | README і винесення tutorial-сайту (посилання на R&D-досьє додасться з пунктом 3) | 1 | 05–06.01 |
 | ✅ | 1 | Бенчмарк маршрутизації | 4–5 | 06–12.01 |
 | ⬜ | 2 | Точність LLM-парсингу | 3–4 | 13–17.01 |
 | ⬜ | 3 | R&D-досьє | 2 | 18–20.01 |
@@ -366,7 +366,7 @@
 </details>
 
 <details class="step" markdown="1">
-<summary>🟡 <span class="badge">P0</span> 6. README backend і винесення tutorial-сайту</summary>
+<summary>✅ <span class="badge">P0</span> 6. README backend і винесення tutorial-сайту</summary>
 
 **Проблема.** `README.md` у `main` досі каже «scaffold: stub signatures and docstrings, not working business logic» і посилається на репо `ai-delivery-planner-infra`, якого не існує. Поруч із продуктом лежить великий навчальний сайт `docs/`. Оцінювач, який відкриє репо, побачить «навчальний проєкт».
 
@@ -389,7 +389,7 @@
    - ⬜ **R&D**: посилання на `docs/rd/` (*з'явиться разом із пунктом 3*);
    - 🟡 **Quick start**: `docker compose up`, `.env.example`, `seed_demo.py` (*є virtualenv і Docker; `seed_demo.py` — з пунктом 7*);
    - **Licence**: Proprietary.
-4. ⬜ Додайте `CHANGELOG.md` і git-теги: `v0.1.0` = MVP (07.2026), `v0.2.0` = quantum (10.2026), `v0.3.0` = benchmarks (01.2027). Це видима хронологія розробки.
+4. ✅ Додайте `CHANGELOG.md` і git-теги: `v0.1.0` = MVP (07.2026), `v0.2.0` = quantum (10.2026), `v0.3.0` = benchmarks (01.2027). Це видима хронологія розробки. *Зроблено в обох репо: `v0.1.0` MVP (21–22.07.2026), `v0.2.0` quantum (21.10.2026), `v1.0.0` ролі й скидання пароля (09.11.2026; у frontend — остання версія під MIT), `v1.1.0` закрита ліцензія + бенчмарки (28.12.2026). Нумерацію підлаштовано під уже наявний тег `v1.0.0`.*
 </details>
 
 <details class="step" markdown="1">
