@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 ідей SaaS на стеку AI Delivery Planner — docs-research</title>
+<meta name="claude:search" content="Дослідження п'яти ідей пет-проєкту, які можуть вирости в SaaS на тій самій архітектурі, що й планувальник доставок: FastAPI, PostgreSQL, Celery, LLM і OR-Tools. На сторінці є бальна оцінка ідей у вигляді смуг, порівняльна таблиця, розбір кожної ідеї (повторне використання коду, MVP, конкуренти, ціни, ризики) і план валідації. Схоже на звіт для вибору продукту чи startup idea memo.">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.verdict{margin:18px 0 8px;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--info-border)}
+.verdict p{margin:6px 0}
+.bars{margin:18px 0 6px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14.5px}
+.bar .track{height:22px;background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--fg-muted);border-radius:999px}
+.bar.top .fill{background:var(--accent)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--fg-muted);font-size:13.5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:stretch}
+.flow div{flex:1 1 130px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--card);font-size:14px}
+.flow div b{display:block;font-size:14.5px;margin-bottom:2px}
+.flow .llm{border-color:var(--info-border);background:var(--info-bg)}
+.flow .solver{border-color:var(--good-border);background:var(--good-bg)}
+.idea{border:1px solid var(--border);border-radius:var(--radius);padding:4px 22px 18px;margin:22px 0;background:var(--card)}
+.idea.best{border:2px solid var(--accent)}
+.idea h3{font-size:21px;margin-top:18px}
+.idea .sub{color:var(--fg-muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border)}
+.chips span.hi{background:var(--good-bg);border-color:var(--good-border);color:var(--good)}
+.chips span.lo{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 26px}
+.two h4{margin:14px 0 4px;font-size:15px}
+.two ul{margin:0;padding-left:20px}
+.reuse{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:4px 10px;font-size:14px;margin:6px 0}
+.reuse .track{grid-column:1/-1;height:8px;background:var(--bg-soft);border-radius:99px;overflow:hidden}
+.reuse .fill{height:100%;background:var(--good)}
+.callout{margin:16px 0;padding:12px 16px;border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:0 8px 8px 0}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+tr.top td{font-weight:700}
+@media (max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .track{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="../index.html">docs<span>-research</span></a>
+  <nav class="top-links">
+    <a href="../index.html">Усі дослідження</a>
+    <a class="active" href="index.html">Ідеї SaaS</a>
+  </nav>
+  <button class="theme-btn" type="button" aria-label="Змінити тему">◐ Тема</button>
+</div></header>
+<main class="page"><div class="layout">
+<aside class="toc"><div class="t">Зміст</div><ul>
+  <li><a href="#verdict">Висновок</a></li>
+  <li><a href="#core">Спільне ядро</a></li>
+  <li><a href="#compare">Порівняння</a></li>
+  <li><a href="#home-care">Домашній догляд</a></li>
+  <li><a href="#field-service">Виїзні бригади</a></li>
+  <li><a href="#gestoria">Документи для gestoría</a></li>
+  <li><a href="#timetable">Розклади для academias</a></li>
+  <li><a href="#rostering">Графіки змін</a></li>
+  <li><a href="#stack">Стек: що лишається, що додати</a></li>
+  <li><a href="#validation">План валідації</a></li>
+  <li><a href="#sources">Джерела</a></li>
+</ul></aside>
+<article>
+<div class="kicker">Дослідження · 28.12.2026</div>
+<h1 id="verdict">Найкраща ставка — планувальник домашнього догляду, запасний варіант — виїзні бригади</h1>
+<p class="lead">П'ять ідей пет-проєкту, які можна довести до повноцінного SaaS на тій самій архітектурі, що й AI Delivery Planner. Тобто той самий принцип: LLM розбирає хаотичні дані людей, а детермінований solver (OR-Tools) приймає рішення.</p>
+
+<div class="verdict">
+<p><b>Що робити.</b> Будувати <b>планувальник візитів домашнього догляду (SAD)</b>. Ця ідея набрала найвищий бал і має найглибший «рів»: безперервність доглядальниці для клієнта, кваліфікації, вікна часу, трудові обмеження. Іспанський ринок росте: у SAAD 1,66 млн людей отримують допомогу, ayuda a domicilio додала +12,4% за рік. Ідея також добре лягає на гранти Біскаї із соціальним впливом.</p>
+<p><b>Запасний план.</b> Якщо за 4 тижні не вдасться поговорити хоча б із трьома компаніями SAD, перемкнутися на <b>диспетчеризацію виїзних бригад</b>. Рушій той самий, MVP найшвидший: близько 75% коду вже є.</p>
+<p><b>Чого не робити першим.</b> Графіки змін для персоналу: ринок забитий, ціна $2,5–10 за користувача на місяць.</p>
+</div>
+
+<div class="bars" aria-label="Загальний бал із 30">
+  <div class="bar top"><span>Домашній догляд (SAD)</span><div class="track"><div class="fill" style="width:83%"></div></div><b>25</b></div>
+  <div class="bar"><span>Виїзні бригади</span><div class="track"><div class="fill" style="width:73%"></div></div><b>22</b></div>
+  <div class="bar"><span>Документи для gestoría</span><div class="track"><div class="fill" style="width:63%"></div></div><b>19</b></div>
+  <div class="bar"><span>Розклади для academias</span><div class="track"><div class="fill" style="width:60%"></div></div><b>18</b></div>
+  <div class="bar"><span>Графіки змін</span><div class="track"><div class="fill" style="width:57%"></div></div><b>17</b></div>
+</div>
+<p class="note">Бал із 30: шість критеріїв по 1–5 (таблиця нижче). Це моє судження на основі коду репозиторію і публічних даних про ринок, а не результат опитування клієнтів.</p>
+
+<h2 id="core">Спільне ядро: той самий конвеєр, інший домен</h2>
+<p>Усі п'ять ідей повторюють конвеєр AI Delivery Planner. Змінюються лише доменна модель і тип solver-а:</p>
+<div class="flow">
+  <div><b>Вхід</b>Excel/CSV, вільний текст, PDF, повідомлення</div>
+  <div class="llm"><b>LLM: мова</b>чистка, парсинг у JSON-схему, дублікати</div>
+  <div><b>Домен</b>PostgreSQL, усе в межах організації</div>
+  <div class="solver"><b>Solver</b>OR-Tools Routing або CP-SAT, без LLM</div>
+  <div class="llm"><b>LLM: пояснення</b>«чому так», чат, перепланування</div>
+  <div><b>UI</b>React, карта або календар</div>
+</div>
+<p>З репозиторію переходять майже без змін:</p>
+<ul>
+<li><b>Багатоорендність</b> через <code>OrgScopedRepository</code>: кожен запит обмежений організацією користувача.</li>
+<li><b>Плани, квоти і rate limiting</b>: <code>app/core/plans.py</code>, ліміти AI-викликів.</li>
+<li><b>Auth</b>: JWT access/refresh, ролі, верифікація e-mail.</li>
+<li><b>Імпорт</b> Excel/CSV з мапінгом колонок: <code>app/services/importers</code>.</li>
+<li><b>LLM-клієнт</b> зі structured output (strict JSON schema), парсер, чат, replanner із guardrails.</li>
+<li><b>Геокодинг</b> і VRP-білдер із часовими вікнами та місткістю: <code>route_optimizer</code>.</li>
+<li><b>Celery + Redis</b> для довгих задач оптимізації; Alembic, pytest, CI, деплой Fly.io і Vercel.</li>
+</ul>
+<p>Головний технічний борг, спільний для всіх ідей: <b>білінгу немає</b> (у README він «Planned»), а відстані рахуються <b>по прямій (haversine)</b>. Перше потрібне будь-якому платному SaaS, друге — будь-якій ідеї з маршрутами.</p>
+
+<h2 id="compare">Порівняння за шістьма критеріями</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Ідея</th><th>Reuse коду</th><th>Біль / готовність платити</th><th>Конкуренція (5 = слабка)</th><th>Швидкість MVP</th><th>Рів / глибина AI</th><th>Іспанія та гранти</th><th>Σ</th></tr></thead>
+<tbody>
+<tr class="top"><td>Домашній догляд (SAD)</td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">3</td><td class="n">5</td><td class="n">5</td><td class="n">25</td></tr>
+<tr><td>Виїзні бригади</td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">5</td><td class="n">3</td><td class="n">3</td><td class="n">22</td></tr>
+<tr><td>Документи для gestoría</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">19</td></tr>
+<tr><td>Розклади для academias</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">18</td></tr>
+<tr><td>Графіки змін</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">17</td></tr>
+</tbody></table></div>
+
+<h2 id="ideas">П'ять ідей докладно</h2>
+
+<section class="idea best" id="home-care">
+<h3>Планувальник візитів домашнього догляду</h3>
+<p class="sub">Для компаній servicio de ayuda a domicilio (SAD), які працюють за концесіями муніципалітетів і Diputación, а також для приватних агенцій догляду.</p>
+<div class="chips"><span class="hi">Бал 25/30</span><span class="hi">Росте ринок</span><span class="hi">Соціальний вплив</span><span>B2B, згодом B2G</span><span class="lo">Довгий цикл продажу</span></div>
+<div class="reuse"><span>Повторне використання коду</span><b>≈ 60%</b><div class="track"><div class="fill" style="width:60%"></div></div></div>
+<div class="two">
+<div><h4>Біль</h4><ul>
+<li>Координатор щодня вручну розставляє десятки доглядальниць по сотнях візитів.</li>
+<li>Лікарняні й заміни ламають увесь день.</li>
+<li>Клієнт хоче ту саму людину (безперервність), муніципалітет вимагає звіт про виконані години.</li>
+</ul></div>
+<div><h4>Як лягає на стек</h4><ul>
+<li>VRP з вікнами часу є: візит — це «доставка» з тривалістю.</li>
+<li>Нове: кваліфікації (душ, ліки, підйомник), безперервність як soft constraint, ліміти годин за конвенцією, кілька візитів на день.</li>
+<li>LLM: розбір нотаток («пані М. не відкриває до 9:30, боїться собак»), перепланування при лікарняному, пояснення координатору.</li>
+</ul></div>
+<div><h4>MVP за 6–8 тижнів</h4><ul>
+<li>Імпорт клієнтів і персоналу з Excel, розклад на тиждень, ручне перетягування.</li>
+<li>Кнопка «лікарняний»: перепланувати день із мінімумом змін.</li>
+<li>PWA для доглядальниці: список візитів, відмітка «на місці».</li>
+</ul></div>
+<div><h4>Шлях до SaaS</h4><ul>
+<li>Ціна за активну доглядальницю на місяць.</li>
+<li>Модулі: звіти для муніципалітету, фічування робочого часу (на випадок обов'язкового цифрового registro de jornada), портал для родини.</li>
+<li>Далі: телеасистенція, інтеграції з ERP компанії.</li>
+</ul></div>
+<div><h4>Конкуренти</h4><ul>
+<li><b>Gesad</b> (Grupo Trevenque) за власними даними: 191 компанія, 13 diputaciones, 2 780 ayuntamientos. Це монолітна ERP, оптимізація маршрутів у ній не головне.</li>
+<li>Activasad, CIBERSAD. Загальні роутери (OptimoRoute, Routal) не знають логіки соцпослуг.</li>
+</ul></div>
+<div><h4>Ризики</h4><ul>
+<li>Продаж через тендери концесіонерів: повільно, дуже важливі референси.</li>
+<li>Персональні дані здоров'я (GDPR, категорія особливих даних): шифрування, DPA, хостинг у ЄС.</li>
+<li>Перший клієнт майже напевно вимагатиме кастомізацію.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="idea" id="field-service">
+<h3>Диспетчеризація виїзних бригад</h3>
+<p class="sub">Клінінгові компанії, сантехніки, електрики, монтажники кондиціонерів, сервіс котлів: команди від 3 до 30 техніків.</p>
+<div class="chips"><span class="hi">Бал 22/30</span><span class="hi">Найшвидший MVP</span><span>Self-serve SaaS</span><span class="lo">Сильні гравці у США</span></div>
+<div class="reuse"><span>Повторне використання коду</span><b>≈ 75%</b><div class="track"><div class="fill" style="width:75%"></div></div></div>
+<div class="two">
+<div><h4>Біль</h4><ul>
+<li>Заявки приходять дзвінками та у WhatsApp, розклад веде власник у голові або в Google Calendar.</li>
+<li>Техніки їздять містом хаотично, термінові виклики ламають день.</li>
+</ul></div>
+<div><h4>Як лягає на стек</h4><ul>
+<li>Майже 1:1 із доставками: водій стає техніком, точка — заявкою з тривалістю.</li>
+<li>Нове: навички техніка, тривалість робіт залежно від типу, повторні візити (обслуговування раз на рік).</li>
+<li>LLM: з тексту заявки («тече під раковиною, будь-коли після 16») отримати тип, оцінку тривалості та вікно.</li>
+</ul></div>
+<div><h4>MVP за 4–6 тижнів</h4><ul>
+<li>Вхідні заявки з форми або вставленого тексту, автопланування дня, карта.</li>
+<li>SMS або e-mail клієнту «технік буде 10:30–11:30».</li>
+</ul></div>
+<div><h4>Шлях до SaaS</h4><ul>
+<li>Ціна за техніка на місяць, безкоштовно для 1 користувача.</li>
+<li>Модулі: кошториси й рахунки (тут же Verifactu), фото до і після, підписи.</li>
+</ul></div>
+<div><h4>Конкуренти</h4><ul>
+<li><b>Jobber</b>: вхід $29–49 на місяць, ціна за користувача, вбудований роутинг.</li>
+<li><b>Housecall Pro</b>: Basic $59–79, без власної оптимізації маршрутів (за стороннім джерелом). Обидва орієнтовані на США та англомовні.</li>
+</ul></div>
+<div><h4>Ризики</h4><ul>
+<li>Конкуренція за рахунок функцій: CRM, рахунки, маркетинг. На одній оптимізації маршрутів не виграти.</li>
+<li>Низький ARPU і великий churn у мікробізнесу.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="idea" id="gestoria">
+<h3>AI-приймання документів для gestorías</h3>
+<p class="sub">Gestoría отримує від сотень autónomos фото чеків, PDF-рахунки та виписки. Сервіс витягує поля, звіряє їх із банком і готує проводки.</p>
+<div class="chips"><span class="hi">Бал 19/30</span><span>Регуляторний тригер</span><span class="lo">Тісно: Holded, Quipu, A3</span><span class="lo">Без solver-а</span></div>
+<div class="reuse"><span>Повторне використання коду</span><b>≈ 45%</b><div class="track"><div class="fill" style="width:45%"></div></div></div>
+<div class="two">
+<div><h4>Біль</h4><ul>
+<li>Ручне перенабирання рахунків наприкінці кварталу.</li>
+<li>Дублікати, дані, що не збігаються з банківською випискою.</li>
+</ul></div>
+<div><h4>Як лягає на стек</h4><ul>
+<li>Імпорт, LLM-чистка й пошук дублікатів, багатоорендність (gestoría → її клієнти), Celery для пакетної обробки.</li>
+<li>Нове: OCR або vision-модель, зберігання файлів (S3), звірка з банком (matching), експорт у бухгалтерські програми.</li>
+</ul></div>
+<div><h4>MVP за 5 тижнів</h4><ul>
+<li>Завантажити пакет PDF і фото, отримати таблицю полів із позначкою впевненості, людина підтверджує.</li>
+<li>Експорт CSV під A3 або Contasol.</li>
+</ul></div>
+<div><h4>Шлях до SaaS</h4><ul>
+<li>Ціна за документ або за клієнта gestoría.</li>
+<li>Модулі: звірка з банком, нагадування клієнтам, кабінет autónomo.</li>
+</ul></div>
+<div><h4>Тригер</h4><ul>
+<li><b>Verifactu.</b> У консолідованому тексті BOE станом на жовтень 2026: 01.01.2027 для компаній, 01.07.2027 для autónomos. Hacienda анонсувала перенесення, але джерела розходяться: на жовтень 2027 чи на 2028. Перевіряти в BOE.</li>
+</ul></div>
+<div><h4>Ризики</h4><ul>
+<li>Помилка в податкових даних дорого коштує: потрібен human-in-the-loop і аудит.</li>
+<li>Великі вендори вже вбудовують таке саме OCR + LLM.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="idea" id="timetable">
+<h3>Розклади для academias, мовних шкіл і спортклубів</h3>
+<p class="sub">Розставити групи, викладачів, аудиторії та корти так, щоб ніхто не мав «вікон» і накладок. Розклад перебудовується кожного семестру.</p>
+<div class="chips"><span class="hi">Бал 18/30</span><span class="hi">Цікава задача CP-SAT</span><span class="lo">Сезонний попит</span><span class="lo">Є безкоштовний FET</span></div>
+<div class="reuse"><span>Повторне використання коду</span><b>≈ 35%</b><div class="track"><div class="fill" style="width:35%"></div></div></div>
+<div class="two">
+<div><h4>Як лягає на стек</h4><ul>
+<li>Інфраструктура вся та сама, але solver новий: <b>CP-SAT</b> замість Routing (той самий пакет <code>ortools</code>).</li>
+<li>LLM: побажання викладачів вільним текстом («по середах тільки зранку») стають жорсткими або м'якими обмеженнями; пояснення, чому група стоїть у п'ятницю ввечері.</li>
+</ul></div>
+<div><h4>MVP і шлях до SaaS</h4><ul>
+<li>MVP за 6 тижнів: імпорт груп і викладачів, генерація, ручне редагування з перевіркою конфліктів.</li>
+<li>Підписка за локацію. Модулі: заміни викладачів, бронювання кортів, портал учня.</li>
+</ul></div>
+<div><h4>Конкуренти</h4><ul>
+<li><b>aSc Timetables</b>: разова ліцензія від $149, за власними даними 200 000 шкіл.</li>
+<li><b>FET</b>: безкоштовний, open source. Обидва орієнтовані на школи, не на приватні academias.</li>
+</ul></div>
+<div><h4>Ризики</h4><ul>
+<li>Платять раз на семестр, тож утримати підписку складно.</li>
+<li>Ринок academias фрагментований, кожна має свою специфіку.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="idea" id="rostering">
+<h3>Графіки змін із побажаннями природною мовою</h3>
+<p class="sub">Ресторани, магазини, клініки: тижневий графік, що враховує доступність, години за контрактом і правила відпочинку.</p>
+<div class="chips"><span class="hi">Бал 17/30</span><span class="lo">Дуже тісний ринок</span><span class="lo">Низька ціна за місце</span></div>
+<div class="reuse"><span>Повторне використання коду</span><b>≈ 40%</b><div class="track"><div class="fill" style="width:40%"></div></div></div>
+<div class="two">
+<div><h4>Як лягає на стек</h4><ul>
+<li>Solver CP-SAT для задачі nurse rostering.</li>
+<li>LLM приймає повідомлення співробітників («не можу в суботу, хочу більше ранкових») і перетворює їх на обмеження.</li>
+<li>Плани й квоти для тарифів уже є.</li>
+</ul></div>
+<div><h4>Конкуренти й ціни</h4><ul>
+<li><b>Deputy</b>: $5–10 за користувача на місяць.</li>
+<li><b>When I Work</b>: від приблизно $2,5.</li>
+<li><b>Homebase</b>: безкоштовно для 1 локації до 10 людей, потім $30 за локацію.</li>
+<li>В Іспанії ще Factorial і Skello.</li>
+</ul></div>
+<div><h4>Тригер</h4><ul>
+<li>Проєкт королівського декрету про <b>обов'язковий цифровий registro de jornada</b> станом на грудень 2026 не опублікований у BOE. Якщо його опублікують, попит зросте, але виграють насамперед наявні HR-платформи.</li>
+</ul></div>
+<div><h4>Ризики</h4><ul>
+<li>Конкурувати доведеться ціною з добре фінансованими гравцями.</li>
+<li>Без фічування робочого часу й зарплати продукт виглядає неповним.</li>
+</ul></div>
+</div>
+</section>
+
+<h2 id="stack">Стек: що лишається, що додати</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Шар</th><th>Як в AI Delivery Planner</th><th>Що додати під SaaS</th></tr></thead>
+<tbody>
+<tr><td>API</td><td>FastAPI, Pydantic, feature-пакети в <code>app/api/*</code></td><td>Публічний API з ключами, вебхуки</td></tr>
+<tr><td>Дані</td><td>PostgreSQL, SQLAlchemy async, Alembic, <code>OrgScopedRepository</code></td><td>Row-Level Security як другий рубіж; аудит-лог; для SAD шифрування полів здоров'я</td></tr>
+<tr><td>Фонові задачі</td><td>Celery + Redis</td><td>Розклади (beat) для щоденного автопланування, ідемпотентні задачі</td></tr>
+<tr><td>AI</td><td>OpenAI structured output, prompts, chat, replanner із guardrails</td><td>Eval-набір на кожну доменну задачу парсингу; vision/OCR для gestoría; pgvector для пошуку схожих кейсів</td></tr>
+<tr><td>Solver</td><td>OR-Tools Routing (VRP, вікна, місткість, години)</td><td>CP-SAT для розкладів і змін; матриця відстаней по дорогах (OSRM або Google Distance Matrix)</td></tr>
+<tr><td>Фронтенд</td><td>React 18, TypeScript, Vite, React Query, Zustand, Recharts</td><td>Календар і drag-and-drop розкладу; PWA для польових працівників</td></tr>
+<tr><td>Гроші</td><td>Немає (Planned)</td><td>Stripe Billing: підписка за місце, trial, ліміти з <code>plans.py</code></td></tr>
+<tr><td>Інфраструктура</td><td>Fly.io (fra), Vercel, CI на кожен push</td><td>Окремі staging і prod, бекапи БД, Sentry, статус-сторінка</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Архітектурна порада.</b> Не копіювати репозиторій під кожну ідею. Винести спільне (auth, org-scoping, плани, LLM-клієнт, імпорт, обгортку solver-а) в пакет <code>planning-core</code>, а кожна вертикаль хай буде окремим застосунком поверх нього. Так AI Delivery Planner і новий продукт розвиватимуться разом, а не розійдуться за пів року.</div>
+
+<h2 id="validation">План валідації на 30 днів</h2>
+<div class="flow">
+  <div><b>Тиждень 1</b>Список 30 компаній SAD у Біскаї та Гіпускоа, 10 листів або дзвінків координаторам</div>
+  <div><b>Тиждень 2</b>5 інтерв'ю: як планують зараз, скільки годин на тиждень, що ламається</div>
+  <div><b>Тиждень 3</b>Concierge: взяти їхній Excel і віддати план, оптимізований поточним рушієм</div>
+  <div><b>Тиждень 4</b>Рішення: є 2 компанії, готові до пілоту, — будувати MVP; немає — перемкнутися на виїзні бригади</div>
+</div>
+<p>Критерій успіху: хоча б одна компанія погоджується на платний пілот або підписує LOI. Такий лист підсилює і заявку на грант (див. <a href="../bizkaia-2027/index.html">дослідження Bizkaia 2027</a>).</p>
+
+<h2 id="sources">Джерела</h2>
+<ul class="note">
+<li>Ціни Jobber і Housecall Pro (оцінки третіх сторін): <a href="https://costbench.com/compare/housecall-pro-vs-jobber/">costbench</a>, <a href="https://superdupr.com/blog/jobber-vs-housecall-pro">superdupr</a>, <a href="https://getjobber.com/comparison/jobber-vs-housecall-pro/">порівняння від Jobber</a></li>
+<li>Ціни Deputy, When I Work, Homebase: <a href="https://capterra.com/p/167811/Deputy/pricing/">Capterra Deputy</a>, <a href="https://www.capterra.com/compare/121248-167811/When-I-Work-vs-Deputy">Capterra When I Work vs Deputy</a>, <a href="https://www.joinhomebase.com/compare/homebase-vs-deputy">Homebase</a></li>
+<li>SAAD, 1T 2026: <a href="https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/derechos-sociales-consumo-agenda-2030/Paginas/2026/100426-panel-saad-dependencia.aspx">La Moncloa, панель SAAD</a>; щомісячна статистика <a href="https://imserso.es/documents/20123/11151730/estsisaad_evolucion_20260531.pdf/bfbb95db-8466-3c3d-a731-5e634e5eb811">Imserso</a></li>
+<li>Gesad (дані вендора): <a href="https://www.alimarket.es/sanidad/noticia/380113/trevenque-lanza-gesad-family--una-app-movil-para-familiares">Alimarket</a>; Activasad: <a href="https://www.capterra.es/software/1349492/Activasad">Capterra ES</a></li>
+<li>Verifactu: <a href="https://www.infoautonomos.com/blog/verifactu-cuando-es-obligatorio-a-quien-afecta/">Infoautónomos</a>, <a href="https://ecosistemastartup.com/verifactu-y-factura-electronica-b2b-fechas-2027-2028/">Ecosistema Startup</a>, <a href="https://www.holded.com/es/blog/aplazamiento-verifactu">Holded</a></li>
+<li>Цифровий registro de jornada: <a href="https://www.skello.io/es/blog/ley-registro-horario-digital-espana-guia-empresas">Skello</a>, <a href="https://www.holded.com/es/blog/registro-horario-digital">Holded</a></li>
+<li>aSc Timetables і FET: <a href="https://www.techjockey.com/detail/asctimetables">TechJockey</a>, <a href="https://www.alphasoftware.com/blog/3-best-school-timetable-makers-for-teachers-price-features-compared">Alpha Software</a>, <a href="https://asctimetables.com/">asctimetables.com</a></li>
+</ul>
+<p class="disclaimer">Бали, відсотки повторного використання коду й терміни MVP — це моя оцінка на основі коду репозиторію ai-delivery-planner-backend станом на 28.12.2026. Ціни конкурентів узяті зі сторонніх оглядів і можуть відрізнятися від актуальних. Дати Verifactu і registro de jornada звіряйте з BOE.</p>
+</article>
+</div></main>
+</body>
+</html>
