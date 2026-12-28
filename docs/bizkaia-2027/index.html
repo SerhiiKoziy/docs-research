@@ -903,7 +903,7 @@
 <tr>
 <td>✅</td>
 <td>6</td>
-<td>README і винесення tutorial-сайту (посилання на R&amp;D-досьє додасться з пунктом 3)</td>
+<td>README і винесення tutorial-сайту</td>
 <td>1</td>
 <td>05–06.01</td>
 </tr>
@@ -922,7 +922,7 @@
 <td>13–17.01</td>
 </tr>
 <tr>
-<td>⬜</td>
+<td>✅</td>
 <td>3</td>
 <td>R&amp;D-досьє</td>
 <td>2</td>
@@ -1061,7 +1061,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 <li><strong>Status</strong>: таблиця зрілості модулів (production / prototype / research / planned) — візьміть з аудиту;</li>
 <li><strong>Architecture</strong>: схема (FastAPI → services → PostgreSQL, Celery/Redis, OpenAI, Google Geocoding, OR-Tools, Qiskit/IBM);</li>
 <li><strong>Results</strong>: посилання на бенчмарки (пункти 1, 2, 4), щойно вони з'являться;</li>
-<li>⬜ <strong>R&amp;D</strong>: посилання на <code>docs/rd/</code> (<em>з'явиться разом із пунктом 3</em>);</li>
+<li>✅ <strong>R&amp;D</strong>: посилання на <code>docs/rd/</code>;</li>
 <li>🟡 <strong>Quick start</strong>: <code>docker compose up</code>, <code>.env.example</code>, <code>seed_demo.py</code> (<em>є virtualenv і Docker; <code>seed_demo.py</code> — з пунктом 7</em>);</li>
 <li><strong>Licence</strong>: Proprietary.</li>
 </ul>
@@ -1139,11 +1139,11 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 </ol>
 </details>
 <details class="step">
-<summary>⬜ <span class="badge">P0</span> 3. R&amp;D-досьє: технічна невизначеність, ADR, журнал експериментів</summary>
+<summary>✅ <span class="badge">P0</span> 3. R&amp;D-досьє: технічна невизначеність, ADR, журнал експериментів</summary>
 <p><strong>Навіщо.</strong> Показує систематичну дослідницьку роботу, а не звичайне програмування. Ці документи також потрібні для кваліфікації I+D у Beaz і для memoria.</p>
 <p><strong>Кроки:</strong></p>
 <ol>
-<li><code>docs/rd/technical_uncertainty.md</code>:<ul>
+<li>✅ <code>docs/rd/technical_uncertainty.md</code>: <em>зроблено, плюс H5 (якість маршрутів понад 100 зупинок, з бенчмарку), план робіт на 2027 і резюме іспанською; 11 джерел.</em><ul>
 <li><strong>стан техніки</strong>: що вже вміють OR-Tools, комерційні планувальники маршрутів, LLM-екстракція; посилання на 5–10 джерел;</li>
 <li><strong>гіпотези</strong>, кожна з метрикою й критерієм успіху:</li>
 <li>H1: LLM→солвер на брудних замовленнях МСП дає ≥ X% геокодованих і валідних зупинок проти rule-based;</li>
@@ -1154,7 +1154,7 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 <li><strong>ризики</strong> й план Б для кожної гіпотези.</li>
 </ul>
 </li>
-<li><code>docs/rd/adr/</code> — короткі Architecture Decision Records за шаблоном MADR (контекст → варіанти → рішення → наслідки):<ul>
+<li>✅ <code>docs/rd/adr/</code> — короткі Architecture Decision Records за шаблоном MADR (контекст → варіанти → рішення → наслідки):<ul>
 <li>0001 OR-Tools як солвер VRP;</li>
 <li>0002 LLM зі structured JSON schema для парсингу;</li>
 <li>0003 власний NumPy-симулятор QAOA + Qiskit для апаратного запуску;</li>
@@ -1164,9 +1164,9 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
 </ul>
 </li>
 </ol>
-<p>Рішення, ухвалені у 2026, позначте як <strong>«retrospective, written 2027-01»</strong>. Не видавайте їх за записи того часу.
-3. <code>docs/rd/experiment_log.md</code> — один запис на експеримент: дата, гіпотеза, налаштування (дані, версії, seed), результат, висновок, наступний крок. Включайте <strong>невдалі</strong> експерименти: вони теж доводять наявність невизначеності.
-4. Окремо від репо, в таблиці: облік годин R&amp;D vs клієнтська робота (дата, задача, години, категорія). Він знадобиться для BEAZ і пізніше для SL.</p>
+<p>Рішення, ухвалені у 2026, позначте як <strong>«retrospective, written 2027-01»</strong> (<em>фактично «written 2026-12-28», дати рішень узято з git</em>). Не видавайте їх за записи того часу.
+3. ✅ <code>docs/rd/experiment_log.md</code> (<em>EXP-001…004: бенчмарк маршрутів, негативний результат із м'якими вікнами, базова лінія без LLM, прогін gpt-4.1-mini</em>) — один запис на експеримент: дата, гіпотеза, налаштування (дані, версії, seed), результат, висновок, наступний крок. Включайте <strong>невдалі</strong> експерименти: вони теж доводять наявність невизначеності.
+4. 🟡 Окремо від репо, в таблиці (<em>шаблон створено: <code>personal-repo/rd-hours/rd_hours_2027.csv</code>; заповнювати вам</em>): облік годин R&amp;D vs клієнтська робота (дата, задача, години, категорія). Він знадобиться для BEAZ і пізніше для SL.</p>
 </details>
 <details class="step">
 <summary>⬜ <span class="badge">P1</span> 4. Чесний квантовий експеримент (QAOA проти класичних методів, 8–12 кубітів)</summary>
