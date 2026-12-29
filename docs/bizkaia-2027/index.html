@@ -1111,8 +1111,9 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
     - 1 сторінка executive summary <strong>іспанською</strong> — вона піде в додаток до memoria.</p>
 </details>
 <details class="step">
-<summary>⬜ <span class="badge">P0</span> 2. Тест точності LLM-парсингу (ES / EU / EN)</summary>
+<summary>🟡 <span class="badge">P0</span> 2. Тест точності LLM-парсингу (ES / EU / EN)</summary>
 <p><strong>Навіщо.</strong> Без вимірювань LLM-модуль виглядає як «просто виклик API». З вимірюванням це гібридний конвеєр із перевіреною якістю на реальних брудних даних.</p>
+<p><em>Зроблено в гілці <code>feat/llm-parsing-es-eu</code> бекенду (PR ще треба відкрити й змерджити), звіт <code>docs/rd/results/2026-12_llm_parsing_es_eu.md</code>, EXP-005. Структура лягла в наявний <code>benchmarks/llm</code> замість окремої теки. Підсумок: <code>gpt-4.1-mini</code> правильно розбирає 95% адрес і 93% нотаток, написаних вручну (правила: 82,5% і 43%). Але за часткою адрес, які геокодуються, LLM не кращий за правила: 84% проти 85%. Приріст із 55% дає детерміноване очищення запиту до геокодера. Знайдено новий ризик: модель «виправляє» одрук на іншу реальну вулицю. Лишилось: перевірка баскської носієм мови.</em></p>
 <p><strong>Кроки:</strong></p>
 <ol>
 <li>Структура:
@@ -1121,22 +1122,22 @@ git push git@github-personal:SerhiiKoziy/dev-tutorials.git docs-only:main</code>
   dataset/README.md      # як створено, мови, анонімізація
   run_eval.py            # проганяє parser.py, рахує метрики
   results/               # csv + summary.md</code></pre></li>
-<li>Набір 200–300 прикладів:<ul>
+<li>✅ Набір 200–300 прикладів (278: 120 адрес, 130 нотаток, 8 списків дублікатів, 20 повідомлень диспетчера):<ul>
 <li>мови: ~50% іспанська, ~25% англійська, ~25% баська (або змішані ES/EU — так пишуть у Біскаї);</li>
 <li>типові «бруди»: адреса й нотатки в одному полі, скорочення (<code>c/</code>, <code>kalea</code>, <code>etorbidea</code>, <code>nº</code>, <code>pta.</code>), час у вільній формі («de 9 a 11», «goizean»), дублікати, помилки в назвах вулиць, телефон усередині адреси;</li>
-<li>дані <strong>синтетичні</strong> або повністю анонімізовані. Реальні адреси людей у публічному репо не зберігайте. Для баскської попросіть носія мови перевірити 30–50 прикладів.</li>
+<li>дані <strong>синтетичні</strong> або повністю анонімізовані. Реальні адреси людей у публічному репо не зберігайте. ⬜ Для баскської попросіть носія мови перевірити 30–50 прикладів (позначені <code>"reviewed": false</code>).</li>
 </ul>
 </li>
-<li>Еталонна розмітка (gold) для кожного рядка: <code>street</code>, <code>number</code>, <code>postal_code</code>, <code>city</code>, <code>time_window_start/end</code>, <code>weight</code>, <code>notes</code>, <code>is_duplicate_of</code>.</li>
-<li>Метрики:<ul>
+<li>✅ Еталонна розмітка (gold) для кожного рядка (<code>weight</code> не розбирається з тексту, це окрема колонка імпорту): <code>street</code>, <code>number</code>, <code>postal_code</code>, <code>city</code>, <code>time_window_start/end</code>, <code>weight</code>, <code>notes</code>, <code>is_duplicate_of</code>.</li>
+<li>✅ Метрики:<ul>
 <li>precision / recall / F1 по кожному полю;</li>
 <li>exact match для всього замовлення;</li>
 <li>частка адрес, які геокодуються, <strong>до</strong> і <strong>після</strong> очищення LLM;</li>
 <li>вартість і латентність на 100 замовлень.</li>
 </ul>
 </li>
-<li>Порівняння: (a) regex/rule-based baseline, (b) <code>gpt-4.1-mini</code> (поточна), (c) ще одна модель, напр. дешевша або локальна. <code>temperature=0</code>, версія моделі в результатах.</li>
-<li>Звіт <code>docs/rd/results/2027-01_llm_parsing_eval.md</code> з таблицею по мовах. Окремо поясніть, які помилки знаходить і виправляє наступний крок (валідація солвером чи геокодером) — це і є «гібридна» новизна.</li>
+<li>✅ Порівняння (<code>gpt-4.1-nano</code> і <code>gpt-5-mini</code> OpenAI вже вимкнула, тому взято <code>gpt-4o-mini</code>; температура за замовчуванням, як у продукті, 3 повтори з розкидом): (a) regex/rule-based baseline, (b) <code>gpt-4.1-mini</code> (поточна), (c) ще одна модель, напр. дешевша або локальна. <code>temperature=0</code>, версія моделі в результатах.</li>
+<li>✅ Звіт <code>docs/rd/results/2026-12_llm_parsing_es_eu.md</code> (замість <code>2027-01_llm_parsing_eval.md</code>) з таблицею по мовах. Окремо поясніть, які помилки знаходить і виправляє наступний крок (валідація солвером чи геокодером) — це і є «гібридна» новизна.</li>
 </ol>
 </details>
 <details class="step">
