@@ -360,7 +360,7 @@
    - хеші архівів `git bundle` ✅ і дата позначки часу чи реєстрації ⬜.
 7. ✅ Закомітьте все це **до** зміни видимості, щоб в історії був чіткий момент переходу.
 8. ✅ Змініть видимість (*backend ✅, frontend ✅ 02.01.2027*): GitHub → репозиторій → **Settings → General → Danger Zone → Change visibility → Private**. Зробіть це для backend **лише після** пункту 6 (винесення туторіалів).
-9. ⬜ Перевірте інтеграції після зміни (*подивіться вкладку Actions в обох репо після останніх пушів*): деплой Vercel (frontend) і GitHub Actions → Fly.io (backend) мають працювати, бо Actions на приватних репо безкоштовні в межах ліміту хвилин. Зробіть тестовий push.
+9. ✅ Перевірте інтеграції після зміни (*перевірено 02.01.2027: деплой Vercel і Actions → Fly.io пройшли після зміни видимості*): деплой Vercel (frontend) і GitHub Actions → Fly.io (backend) мають працювати, бо Actions на приватних репо безкоштовні в межах ліміту хвилин. Зробіть тестовий push.
 10. ⬜ Майбутні підрядники (на них іде грант!): у кожному договорі має бути пункт про **cesión de derechos de explotación** на результат роботи на вашу користь. Інакше права на зовнішню розробку лишаться в підрядника.
 
 **Результат для заявки:** у memoria з'являється рядок «Software propietario, titularidad única del promotor, registrado en … / sellado de tiempo …, licencias de terceros verificadas (permisivas)».
